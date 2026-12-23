@@ -1,5 +1,8 @@
-import { escapeHtml, showToast } from '../../utils/dom.js';
+import { escapeHtml, getTodayKey, showToast } from '../../utils/dom.js';
 import { speakText } from '../../services/speech.js';
+import { parseRawTextToLessons } from '../../utils/chunkSplitter.js';
+
+const CUSTOM_CHUNKS_KEY = 'zk_prep_v1::custom_chunk_lessons';
 
 const ROLE_STYLES = {
   S: { label: '主语', bg: 'rgba(2, 132, 199, 0.14)', border: '#0284C7', text: '#0369A1', darkText: '#38BDF8' },
@@ -13,9 +16,22 @@ function getRoleStyle(role) {
   return ROLE_STYLES[role] || ROLE_STYLES.O;
 }
 
-/**
- * 在单位球面上均匀分布 N 个点（Fibonacci Sphere 算法）
- */
+function loadCustomLessons() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_CHUNKS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomLessons(customList) {
+  try {
+    localStorage.setItem(CUSTOM_CHUNKS_KEY, JSON.stringify(customList));
+  } catch {}
+}
+
 function fibonacciSpherePoints(count) {
   const pts = [];
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -34,16 +50,19 @@ function fibonacciSpherePoints(count) {
 
 /**
  * 新概念 2 语法语块 3D 词云球模块
- * 每篇文章按语法成分拆成语块，每一句渲染为一个可旋转交互的 3D 词云球
+ * 支持：Unit 1-4 示范课 + 粘贴单篇/批量课文自动拆球 + JSON 导入/导出
  */
 export function mountChunkSphereView(container, { chunkLessons = [] }) {
-  let lessons = [...chunkLessons];
+  let customLessons = loadCustomLessons();
+  let lessons = [...customLessons, ...chunkLessons];
+  let unitFilter = 'all';
   let activeLessonId = lessons[0]?.id || null;
   let sentenceIdx = 0;
   let sphereMode = 'explore'; // 'explore' | 'assemble'
   let selectedChunkIdx = 0;
   let assembledIndices = [];
   let assembleFeedback = null;
+  let showPasteStudio = false;
 
   // 3D 球体旋转状态与动画句柄
   let rotX = 0.18;
@@ -56,8 +75,14 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
   let movedDistance = 0;
   let rafId = null;
 
+  function getFilteredLessons() {
+    if (unitFilter === 'all') return lessons;
+    return lessons.filter((l) => (l.unit || '自定义') === unitFilter);
+  }
+
   function getLesson() {
-    return lessons.find((l) => l.id === activeLessonId) || lessons[0];
+    const visible = getFilteredLessons();
+    return visible.find((l) => l.id === activeLessonId) || visible[0] || lessons[0];
   }
 
   function getSentence() {
@@ -86,15 +111,13 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
       const cx = w / 2;
       const cy = h / 2;
       const isDark = document.documentElement.classList.contains('dark');
-      ctx.strokeStyle = isDark ? 'rgba(45, 212, 191, 0.14)' : 'rgba(15, 118, 110, 0.14)';
+      ctx.strokeStyle = isDark ? 'rgba(45, 212, 191, 0.15)' : 'rgba(15, 118, 110, 0.14)';
       ctx.lineWidth = 1;
 
-      // 外球轮廓
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.stroke();
 
-      // 3 条纬线 + 3 条经线，随 rotX / rotY 产生真实 3D 透视
       const cosX = Math.cos(rotX);
       const sinX = Math.sin(rotX);
       const cosY = Math.cos(rotY);
@@ -126,10 +149,7 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
         ctx.beginPath();
         for (let a = 0; a <= 36; a++) {
           const ang = (a / 36) * Math.PI * 2;
-          const x = Math.cos(ang) * Math.cos(lon);
-          const y = Math.sin(ang);
-          const z = Math.cos(ang) * Math.sin(lon);
-          const p = project(x, y, z);
+          const p = project(Math.cos(ang) * Math.cos(lon), Math.sin(ang), Math.cos(ang) * Math.sin(lon));
           if (a === 0) ctx.moveTo(p.px, p.py);
           else ctx.lineTo(p.px, p.py);
         }
@@ -175,7 +195,7 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
         const scale = fov / (fov - z2 * radius);
         const px = cx + x1 * radius * scale;
         const py = cy + y2 * radius * scale;
-        const depthNorm = (z2 + 1) / 2; // 0 (back) .. 1 (front)
+        const depthNorm = (z2 + 1) / 2;
         const opacity = 0.36 + depthNorm * 0.64;
 
         el.style.transform = `translate(-50%, -50%) translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${(
@@ -227,8 +247,10 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
 
   function render() {
     stopAnim();
+    const visibleLessons = getFilteredLessons();
     const lesson = getLesson();
     const sentence = getSentence();
+    const units = ['all', ...Array.from(new Set(lessons.map((l) => l.unit || '自定义')))];
 
     if (!lesson || !sentence) {
       container.innerHTML = `<div class="card p-6 text-center text-sm text-[var(--text-secondary)]">暂无语法语块数据。</div>`;
@@ -236,7 +258,6 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
     }
 
     const chunks = sentence.chunks || [];
-    // 为词云球生成均匀球面节点（每个语块主节点 + 若语块少于 6 个则补充对应的语法角色微气泡，让球面更饱满）
     const sphereNodes = chunks.map((c, idx) => ({ kind: 'chunk', chunkIdx: idx, chunk: c }));
     if (chunks.length < 6) {
       chunks.forEach((c, idx) => {
@@ -253,36 +274,106 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
 
     container.innerHTML = `
       <section class="space-y-4">
-        <!-- 顶部课文选择 + 导入自定义 JSON -->
+        <!-- 顶部工具条：单元筛选 + 粘贴拆球 + 导入/导出 JSON -->
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap gap-2">
-            ${lessons
-              .map(
-                (l) => `
-              <button data-lesson="${escapeHtml(l.id)}" class="rounded-xl border px-3 py-2 text-xs font-semibold transition sm:text-sm ${
-                l.id === lesson.id
-                  ? 'border-teal-700 bg-teal-700 text-white'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-muted)]'
-              }">
-                ${escapeHtml(l.lessonNo)} · ${escapeHtml(l.title)}
-              </button>`
-              )
+          <div class="flex flex-wrap gap-1.5">
+            ${units
+              .map((u) => {
+                const count = u === 'all' ? lessons.length : lessons.filter((l) => (l.unit || '自定义') === u).length;
+                return `<button data-unit="${escapeHtml(u)}" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                  unitFilter === u
+                    ? 'bg-teal-700 text-white'
+                    : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }">${u === 'all' ? `全部 (${count})` : `${escapeHtml(u)} (${count})`}</button>`;
+              })
               .join('')}
           </div>
-          <label class="cursor-pointer rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-teal-700 hover:bg-[var(--bg-muted)] dark:text-teal-300">
-            📥 导入新概念 JSON
-            <input id="import-nce-json" type="file" accept=".json,application/json" class="hidden" />
-          </label>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="toggle-paste-studio" type="button" class="rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+              showPasteStudio
+                ? 'bg-amber-600 text-white'
+                : 'bg-teal-700 text-white hover:bg-teal-800'
+            }">
+              ⚡ 粘贴课文拆球
+            </button>
+            <label class="cursor-pointer rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--bg-muted)]">
+              📥 导入 JSON
+              <input id="import-nce-json" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="export-nce-json" type="button" class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--bg-muted)]">
+              📤 导出 JSON
+            </button>
+          </div>
         </div>
 
-        <!-- 课文语法重点 + 句子切换器 -->
-        <div class="card p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-bold sm:text-base">${escapeHtml(lesson.lessonNo)}：${escapeHtml(lesson.title)}</h2>
-              <p class="mt-0.5 text-xs text-[var(--text-secondary)]">本课语法重点：${escapeHtml(lesson.grammarFocus)}</p>
+        <!-- 粘贴课文自动拆球工作室 -->
+        ${
+          showPasteStudio
+            ? `
+          <div class="card border-teal-600/40 bg-teal-600/5 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold">⚡ 粘贴新概念 2 课文 → 一键自动拆成语块 3D 词云球</h3>
+                <p class="mt-0.5 text-xs text-[var(--text-secondary)]">
+                  支持粘贴单篇英文课文，或用 <code class="rounded bg-[var(--bg-muted)] px-1">Lesson 1: Title</code> 标题行一次批量转换全册 96 课！生成后自动保存在本地并可导出标准 JSON。
+                </p>
+              </div>
+              <button id="fill-paste-demo" type="button" class="rounded-lg border border-teal-600/40 bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300">
+                填入批量示例
+              </button>
             </div>
-            <div class="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1 text-xs">
+
+            <textarea
+              id="paste-en-input"
+              rows="5"
+              placeholder="直接粘贴英文课文（支持多篇，用 Lesson 1: 标题 分隔）..."
+              class="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-relaxed outline-none focus:border-teal-600 sm:text-sm"
+            ></textarea>
+
+            <textarea
+              id="paste-zh-input"
+              rows="2"
+              placeholder="（可选）单篇课文时可粘贴对应中文译文，按句号自动对齐到每句词云球..."
+              class="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-relaxed outline-none focus:border-teal-600"
+            ></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              ${
+                customLessons.length > 0
+                  ? `<button id="clear-custom-lessons" type="button" class="text-xs font-medium text-rose-600 hover:underline dark:text-rose-400">清空已保存的 ${customLessons.length} 篇自定义课</button>`
+                  : `<span class="text-[11px] text-[var(--text-secondary)]">纯浏览器离线拆解，保护你的正版自用教材隐私</span>`
+              }
+              <div class="flex gap-2">
+                <button id="close-paste-studio" type="button" class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium">收起</button>
+                <button id="run-paste-split" type="button" class="rounded-xl bg-teal-700 px-5 py-2 text-xs font-bold text-white hover:bg-teal-800">
+                  ✨ 立即拆成语块并生成词云球
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+            : ''
+        }
+
+        <!-- 课文下拉/紧凑选择栏（兼容 12 课 ~ 96 课大规模课文） -->
+        <div class="card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-1 flex-wrap items-center gap-2 min-w-[220px]">
+              <select id="lesson-select" aria-label="选择课文" class="w-full sm:w-auto max-w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-bold text-[var(--text-primary)] outline-none sm:text-sm">
+                ${visibleLessons
+                  .map(
+                    (l) =>
+                      `<option value="${escapeHtml(l.id)}" ${l.id === lesson.id ? 'selected' : ''}>${escapeHtml(
+                        l.lessonNo
+                      )} · ${escapeHtml(l.title)} (${l.sentences.length}句)</option>`
+                  )
+                  .join('')}
+              </select>
+              <span class="text-xs text-[var(--text-secondary)]">${escapeHtml(lesson.grammarFocus)}</span>
+            </div>
+
+            <div class="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1 text-xs shrink-0">
               <button data-smode="explore" class="rounded-lg px-3 py-1.5 font-semibold transition ${
                 sphereMode === 'explore' ? 'bg-teal-700 text-white' : 'text-[var(--text-secondary)]'
               }">🔍 语法漫游</button>
@@ -377,7 +468,6 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
               </button>
             </div>
 
-            <!-- 彩色语块整句排列 -->
             <div class="flex flex-wrap gap-2">
               ${chunks
                 .map((c, idx) => {
@@ -397,7 +487,6 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
                 .join('')}
             </div>
 
-            <!-- 当前选中语块的语法拆解卡 -->
             ${
               activeChunk
                 ? `
@@ -426,7 +515,6 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
               <button id="reset-assemble" type="button" class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium">重新拼本句</button>
             </div>
 
-            <!-- 已拼出的语块槽位 -->
             <div class="min-h-[56px] rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 flex flex-wrap items-center gap-2">
               ${
                 assembledIndices.length === 0
@@ -472,12 +560,11 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
       </section>
     `;
 
-    // 启动 3D 球体渲染引擎
     const stageEl = container.querySelector('#sphere-stage');
     const canvasEl = container.querySelector('#sphere-canvas');
     startSphereEngine(stageEl, canvasEl, nodesData);
 
-    // 绑定球面节点点击事件（区分拖动与点击）
+    // 绑定球面节点点击
     container.querySelectorAll('[data-sphere-node]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (movedDistance > 8) return;
@@ -515,7 +602,7 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
             assembleFeedback = {
               ok: false,
               title: `顺序差一点点哦 💡`,
-              detail: `当前位置需要的是「${expectC.roleLabel}」（意思：${expectC.zh}），再转一下球找找看！`,
+              detail: `当前位置需要的是「${expectC.roleLabel}」（${expectC.zh}），再转一下球找找看！`,
             };
           }
           render();
@@ -523,15 +610,23 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
       });
     });
 
-    // 课文与句子切换事件
-    container.querySelectorAll('[data-lesson]').forEach((btn) => {
+    // 单元筛选与课文切换
+    container.querySelectorAll('[data-unit]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (btn.dataset.lesson === activeLessonId) return;
-        activeLessonId = btn.dataset.lesson;
+        unitFilter = btn.dataset.unit;
+        const nextList = getFilteredLessons();
+        activeLessonId = nextList[0]?.id || lessons[0]?.id;
         sentenceIdx = 0;
         resetSentenceState();
         render();
       });
+    });
+
+    container.querySelector('#lesson-select')?.addEventListener('change', (e) => {
+      activeLessonId = e.target.value;
+      sentenceIdx = 0;
+      resetSentenceState();
+      render();
     });
 
     container.querySelectorAll('[data-smode]').forEach((btn) => {
@@ -583,7 +678,56 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
       render();
     });
 
-    // 导入自定义新概念 2 课文 JSON
+    // 粘贴拆球工作室事件
+    container.querySelector('#toggle-paste-studio')?.addEventListener('click', () => {
+      showPasteStudio = !showPasteStudio;
+      render();
+    });
+    container.querySelector('#close-paste-studio')?.addEventListener('click', () => {
+      showPasteStudio = false;
+      render();
+    });
+    container.querySelector('#fill-paste-demo')?.addEventListener('click', () => {
+      const enBox = container.querySelector('#paste-en-input');
+      if (enBox) {
+        enBox.value = `Lesson 13: The Greenwood Boys\nThe Greenwood Boys are a group of pop singers. At present, they are visiting all parts of the country. They will be arriving here tomorrow.\n\nLesson 14: Do you speak English?\nI had an amusing experience last year. After I had left a small village in the south of France, I drove on to the next town.`;
+      }
+    });
+    container.querySelector('#run-paste-split')?.addEventListener('click', () => {
+      const enText = container.querySelector('#paste-en-input')?.value || '';
+      const zhText = container.querySelector('#paste-zh-input')?.value || '';
+      const created = parseRawTextToLessons(enText, { defaultZhText: zhText });
+      if (!created.length) {
+        showToast('请先粘贴包含英文句子的课文内容');
+        return;
+      }
+      customLessons = [...created, ...customLessons];
+      saveCustomLessons(customLessons);
+      lessons = [...customLessons, ...chunkLessons];
+      unitFilter = '自定义';
+      activeLessonId = created[0].id;
+      sentenceIdx = 0;
+      resetSentenceState();
+      showPasteStudio = false;
+      const totalSpheres = created.reduce((sum, l) => sum + l.sentences.length, 0);
+      showToast(`已生成 ${created.length} 篇课文，共 ${totalSpheres} 个 3D 词云球！`);
+      render();
+    });
+    container.querySelector('#clear-custom-lessons')?.addEventListener('click', () => {
+      if (window.confirm('确定清空本地保存的自定义课文吗？建议先点「导出 JSON」备份。')) {
+        customLessons = [];
+        saveCustomLessons([]);
+        lessons = [...chunkLessons];
+        unitFilter = 'all';
+        activeLessonId = lessons[0]?.id || null;
+        sentenceIdx = 0;
+        resetSentenceState();
+        showToast('已清空自定义课文');
+        render();
+      }
+    });
+
+    // 导入 / 导出 JSON
     container.querySelector('#import-nce-json')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -595,17 +739,40 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
           if (!incoming || !incoming.length || !incoming[0].sentences) {
             throw new Error('JSON 需包含 lessons 数组与 sentences 字段');
           }
-          lessons = [...incoming, ...lessons];
+          customLessons = [...incoming.map((l) => ({ unit: l.unit || '自定义', ...l })), ...customLessons];
+          saveCustomLessons(customLessons);
+          lessons = [...customLessons, ...chunkLessons];
+          unitFilter = 'all';
           activeLessonId = incoming[0].id;
           sentenceIdx = 0;
           resetSentenceState();
-          showToast(`成功导入 ${incoming.length} 篇新概念语块课文！`);
+          showToast(`成功导入 ${incoming.length} 篇课文并保存！`);
           render();
         } catch (err) {
           showToast(`导入失败：${err.message}`);
         }
       };
       reader.readAsText(file);
+    });
+
+    container.querySelector('#export-nce-json')?.addEventListener('click', () => {
+      const payload = {
+        schemaVersion: '1.0',
+        subject: 'english',
+        module: 'chunk_spheres',
+        packId: 'nce2_custom_export',
+        title: `新概念 2 语法语块词云球（共 ${lessons.length} 课）`,
+        updatedAt: getTodayKey(),
+        lessons,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nce2_chunks_${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`已导出 ${lessons.length} 篇课文 JSON`);
     });
   }
 
