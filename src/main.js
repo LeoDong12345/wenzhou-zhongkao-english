@@ -3,11 +3,12 @@ import { initTheme, toggleTheme, store } from './core/store.js';
 import { loadSubjectData } from './core/dataLoader.js';
 import { stopSpeaking } from './services/speech.js';
 import { mountFoundationView } from './modules/learn/FoundationView.js';
+import { mountChunkSphereView } from './modules/chunks/ChunkSphereView.js';
 import { mountVocabView } from './modules/vocab/VocabView.js';
 import { mountPassageView } from './modules/passages/PassageView.js';
 import { mountStatsView } from './modules/stats/StatsView.js';
 
-const VALID_ROUTES = ['learn', 'vocab', 'passages', 'stats'];
+const VALID_ROUTES = ['learn', 'chunks', 'vocab', 'passages', 'stats'];
 
 let appData = null;
 let currentRoute = 'learn';
@@ -54,6 +55,10 @@ function navigate(route, params = {}) {
       vocabItems: appData.vocabItems,
       grammarLessons: appData.grammarLessons || [],
       navigate,
+    });
+  } else if (target === 'chunks') {
+    currentCleanup = mountChunkSphereView(main, {
+      chunkLessons: appData.chunkLessons || [],
     });
   } else if (target === 'vocab') {
     currentCleanup = mountVocabView(main, {

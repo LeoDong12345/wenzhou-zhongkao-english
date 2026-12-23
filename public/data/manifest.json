@@ -24,6 +24,12 @@
           "module": "passages",
           "title": "浙江中考话题语篇（2篇·20空）",
           "url": "/data/passages.json"
+        },
+        {
+          "id": "nce2_grammar_chunks_demo",
+          "module": "chunk_spheres",
+          "title": "新概念 2 语法语块词云球（3课·18句）",
+          "url": "/data/nce2_chunks.json"
         }
       ]
     }

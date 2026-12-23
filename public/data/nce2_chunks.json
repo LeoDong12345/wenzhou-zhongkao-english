@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "english",
+  "module": "chunk_spheres",
+  "packId": "nce2_grammar_chunks_demo",
+  "title": "新概念 2 语法语块词云球（示范 3 课 · 18 句）",
+  "updatedAt": "2026-12-23",
+  "roleLegend": {
+    "S": { "label": "主语", "desc": "动作发出者 / 句子主角", "color": "#0284C7" },
+    "V": { "label": "谓语", "desc": "核心动作 / 状态动词", "color": "#E11D48" },
+    "O": { "label": "宾语/表语", "desc": "动作对象 / 补充说明", "color": "#D97706" },
+    "M": { "label": "状语", "desc": "时间 / 地点 / 方式 / 原因", "color": "#059669" },
+    "C": { "label": "连词/衔接", "desc": "连接分句或逻辑转折", "color": "#7C3AED" }
+  },
+  "lessons": [
+    {
+      "id": "nce2_l01",
+      "lessonNo": "Lesson 1",
+      "title": "A Quiet Night at the Theatre",
+      "grammarFocus": "简单句基本语序（主 + 谓 + 宾 + 状）与一般过去时",
+      "sentences": [
+        {
+          "id": "l01_s1",
+          "en": "Last week I went to the theatre.",
+          "zh": "上周我去了剧院。",
+          "pattern": "时间状语 + 主语 + 谓语 + 地点状语",
+          "chunks": [
+            { "text": "Last week", "role": "M", "roleLabel": "时间状语", "zh": "上周", "note": "放句首点明过去时间，决定后面用一般过去时" },
+            { "text": "I", "role": "S", "roleLabel": "主语", "zh": "我", "note": "动作发出者，人称代词主格" },
+            { "text": "went", "role": "V", "roleLabel": "谓语动词", "zh": "去了", "note": "go 的不规则过去式" },
+            { "text": "to the theatre.", "role": "M", "roleLabel": "地点状语", "zh": "去剧院", "note": "介词 to 引出目的地" }
+          ]
+        },
+        {
+          "id": "l01_s2",
+          "en": "I had a very good seat near the stage.",
+          "zh": "我在靠近舞台的地方有个很好的座位。",
+          "pattern": "主语 + 谓语 + 宾语 + 地点状语",
+          "chunks": [
+            { "text": "I", "role": "S", "roleLabel": "主语", "zh": "我", "note": "句子主角" },
+            { "text": "had", "role": "V", "roleLabel": "谓语动词", "zh": "拥有", "note": "have 的过去式" },
+            { "text": "a very good seat", "role": "O", "roleLabel": "宾语", "zh": "一个很好的座位", "note": "名词短语作宾语，very 修饰形容词 good" },
+            { "text": "near the stage.", "role": "M", "roleLabel": "地点状语", "zh": "在舞台附近", "note": "介词短语说明座位的位置" }
+          ]
+        },
+        {
+          "id": "l01_s3",
+          "en": "The play was very interesting.",
+          "zh": "这场戏剧非常有趣。",
+          "pattern": "主语 + 系动词 + 表语",
+          "chunks": [
+            { "text": "The play", "role": "S", "roleLabel": "主语", "zh": "这场戏", "note": "特指刚才看的戏，用定冠词 The" },
+            { "text": "was", "role": "V", "roleLabel": "系动词", "zh": "是", "note": "单数主语的过去式系动词" },
+            { "text": "very interesting.", "role": "O", "roleLabel": "表语", "zh": "非常有趣的", "note": "-ing 形容词修饰物（play）" }
+          ]
+        },
+        {
+          "id": "l01_s4",
+          "en": "However, I did not enjoy it at all.",
+          "zh": "然而，我一点也不喜欢它。",
+          "pattern": "转折衔接 + 主语 + 否定谓语 + 宾语 + 程度状语",
+          "chunks": [
+            { "text": "However,", "role": "C", "roleLabel": "转折衔接", "zh": "然而", "note": "副词引出语意转折，后面常带逗号" },
+            { "text": "I", "role": "S", "roleLabel": "主语", "zh": "我", "note": "句子主语" },
+            { "text": "did not enjoy", "role": "V", "roleLabel": "否定谓语", "zh": "不喜欢", "note": "一般过去时否定：did not + 动词原形" },
+            { "text": "it", "role": "O", "roleLabel": "宾语", "zh": "它（指代这场戏）", "note": "代词作宾语" },
+            { "text": "at all.", "role": "M", "roleLabel": "程度状语", "zh": "一点也不", "note": "not ... at all 为固定加强否定搭配" }
+          ]
+        },
+        {
+          "id": "l01_s5",
+          "en": "Two young people were talking loudly behind me.",
+          "zh": "两个年轻人正在我身后大声聊天。",
+          "pattern": "主语 + 过去进行时谓语 + 方式状语 + 地点状语",
+          "chunks": [
+            { "text": "Two young people", "role": "S", "roleLabel": "主语", "zh": "两个年轻人", "note": "复数主语" },
+            { "text": "were talking", "role": "V", "roleLabel": "谓语动词", "zh": "正在交谈", "note": "过去进行时：were + doing" },
+            { "text": "loudly", "role": "M", "roleLabel": "方式状语", "zh": "大声地", "note": "副词修饰动词 talk" },
+            { "text": "behind me.", "role": "M", "roleLabel": "地点状语", "zh": "在我身后", "note": "介词 behind 后接宾格 me" }
+          ]
+        },
+        {
+          "id": "l01_s6",
+          "en": "I turned round and looked at them angrily.",
+          "zh": "我转过身，生气地看着他们。",
+          "pattern": "主语 + 谓语1 + 连词 + 谓语2 + 宾语 + 方式状语",
+          "chunks": [
+            { "text": "I", "role": "S", "roleLabel": "主语", "zh": "我", "note": "两个并列动作共用主语 I" },
+            { "text": "turned round", "role": "V", "roleLabel": "谓语动词1", "zh": "转过身", "note": "动词短语过去式" },
+            { "text": "and", "role": "C", "roleLabel": "并列连词", "zh": "并且", "note": "连接两个连续发生的过去动作" },
+            { "text": "looked at", "role": "V", "roleLabel": "谓语动词2", "zh": "看着", "note": "与 turned 时态一致" },
+            { "text": "them", "role": "O", "roleLabel": "宾语", "zh": "他们", "note": "介词 at 后用人称代词宾格 them" },
+            { "text": "angrily.", "role": "M", "roleLabel": "方式状语", "zh": "生气地", "note": "angry 变 y 为 i 加 -ly 构成副词" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nce2_l02",
+      "lessonNo": "Lesson 2",
+      "title": "A Lazy Sunday Morning",
+      "grammarFocus": "一般现在时 vs 现在进行时、频度副词位置与感叹句",
+      "sentences": [
+        {
+          "id": "l02_s1",
+          "en": "It was Sunday morning.",
+          "zh": "那是星期天的早晨。",
+          "pattern": "形式主语 + 系动词 + 表语",
+          "chunks": [
+            { "text": "It", "role": "S", "roleLabel": "主语", "zh": "（指代时间）", "note": "英文常用 it 指代时间、天气、距离" },
+            { "text": "was", "role": "V", "roleLabel": "系动词", "zh": "是", "note": "叙述过去场景用 was" },
+            { "text": "Sunday morning.", "role": "O", "roleLabel": "表语", "zh": "周日早晨", "note": "星期名词首字母大写" }
+          ]
+        },
+        {
+          "id": "l02_s2",
+          "en": "I never get up early on Sundays.",
+          "zh": "星期天我从来不早起。",
+          "pattern": "主语 + 频度状语 + 谓语 + 方式状语 + 时间状语",
+          "chunks": [
+            { "text": "I", "role": "S", "roleLabel": "主语", "zh": "我", "note": "动作发出者" },
+            { "text": "never", "role": "M", "roleLabel": "频度状语", "zh": "从不", "note": "频度副词放实义动词之前" },
+            { "text": "get up", "role": "V", "roleLabel": "谓语动词", "zh": "起床", "note": "表示习惯，用一般现在时原形" },
+            { "text": "early", "role": "M", "roleLabel": "方式/时间状语", "zh": "早早地", "note": "副词修饰 get up" },
+            { "text": "on Sundays.", "role": "M", "roleLabel": "时间状语", "zh": "在每个周日", "note": "具体某天用介词 on，复数 Sundays 表每逢周日" }
+          ]
+        },
+        {
+          "id": "l02_s3",
+          "en": "Sometimes I stay in bed until lunchtime.",
+          "zh": "有时我会一直待在床上直到午饭时间。",
+          "pattern": "频度状语 + 主语 + 谓语 + 地点状语 + 时间状语",
+          "chunks": [
+            { "text": "Sometimes", "role": "M", "roleLabel": "频度状语", "zh": "有时", "note": "sometimes 可放句首强调" },
+            { "text": "I", "role": "S", "roleLabel": "主语", "zh": "我", "note": "主语" },
+            { "text": "stay", "role": "V", "roleLabel": "谓语动词", "zh": "停留；待着", "note": "一般现在时" },
+            { "text": "in bed", "role": "M", "roleLabel": "地点状语", "zh": "在床上", "note": "固定搭配不加冠词 the" },
+            { "text": "until lunchtime.", "role": "M", "roleLabel": "时间状语", "zh": "直到午饭时间", "note": "until 表示动作持续到某时间点" }
+          ]
+        },
+        {
+          "id": "l02_s4",
+          "en": "Last Sunday I got up very late.",
+          "zh": "上周日我起得很晚。",
+          "pattern": "时间状语 + 主语 + 谓语 + 方式状语",
+          "chunks": [
+            { "text": "Last Sunday", "role": "M", "roleLabel": "时间状语", "zh": "上周日", "note": "明确过去时间，动词必须变过去式" },
+            { "text": "I", "role": "S", "roleLabel": "主语", "zh": "我", "note": "主语" },
+            { "text": "got up", "role": "V", "roleLabel": "谓语动词", "zh": "起床了", "note": "get 的不规则过去式为 got" },
+            { "text": "very late.", "role": "M", "roleLabel": "时间/程度状语", "zh": "非常晚", "note": "副词 late 修饰 got up" }
+          ]
+        },
+        {
+          "id": "l02_s5",
+          "en": "It was raining heavily outside the window.",
+          "zh": "窗外正下着倾盆大雨。",
+          "pattern": "主语 + 过去进行时谓语 + 方式状语 + 地点状语",
+          "chunks": [
+            { "text": "It", "role": "S", "roleLabel": "主语", "zh": "（指代天气）", "note": "描述天气用 it 作主语" },
+            { "text": "was raining", "role": "V", "roleLabel": "谓语动词", "zh": "正在下雨", "note": "过去进行时描绘当时背景" },
+            { "text": "heavily", "role": "M", "roleLabel": "方式状语", "zh": "猛烈地；大量地", "note": "heavy 变副词 heavily，中考高频搭配" },
+            { "text": "outside the window.", "role": "M", "roleLabel": "地点状语", "zh": "在窗外", "note": "介词短语说明地点" }
+          ]
+        },
+        {
+          "id": "l02_s6",
+          "en": "Just then, the telephone rang loudly.",
+          "zh": "就在那时，电话大声响了起来。",
+          "pattern": "时间状语 + 主语 + 谓语 + 方式状语",
+          "chunks": [
+            { "text": "Just then,", "role": "M", "roleLabel": "时间状语", "zh": "就在那时", "note": "引出突然发生的动作" },
+            { "text": "the telephone", "role": "S", "roleLabel": "主语", "zh": "电话", "note": "动作发出者" },
+            { "text": "rang", "role": "V", "roleLabel": "谓语动词", "zh": "响了", "note": "ring 的不规则过去式（ring-rang-rung）" },
+            { "text": "loudly.", "role": "M", "roleLabel": "方式状语", "zh": "大声地", "note": "副词修饰 rang" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nce2_l03",
+      "lessonNo": "Lesson 3",
+      "title": "Postcards from a Summer Trip",
+      "grammarFocus": "一般过去时、双宾语结构（send sb. sth.）与转折关系",
+      "sentences": [
+        {
+          "id": "l03_s1",
+          "en": "Postcards always spoil my holidays.",
+          "zh": "明信片总是搅坏我的假期。",
+          "pattern": "主语 + 频度状语 + 谓语 + 宾语",
+          "chunks": [
+            { "text": "Postcards", "role": "S", "roleLabel": "主语", "zh": "明信片（复数泛指）", "note": "复数名词表一类事物" },
+            { "text": "always", "role": "M", "roleLabel": "频度状语", "zh": "总是", "note": "频度副词放实义动词前" },
+            { "text": "spoil", "role": "V", "roleLabel": "谓语动词", "zh": "破坏；搅坏", "note": "主语复数，一般现在时用原形" },
+            { "text": "my holidays.", "role": "O", "roleLabel": "宾语", "zh": "我的假期", "note": "名词短语作宾语" }
+          ]
+        },
+        {
+          "id": "l03_s2",
+          "en": "Last summer, I visited several old cities.",
+          "zh": "去年夏天，我游览了几个古老的城市。",
+          "pattern": "时间状语 + 主语 + 谓语 + 宾语",
+          "chunks": [
+            { "text": "Last summer,", "role": "M", "roleLabel": "时间状语", "zh": "去年夏天", "note": "过去时间状语" },
+            { "text": "I", "role": "S", "roleLabel": "主语", "zh": "我", "note": "主语" },
+            { "text": "visited", "role": "V", "roleLabel": "谓语动词", "zh": "参观；游览", "note": "规则过去式加 -ed" },
+            { "text": "several old cities.", "role": "O", "roleLabel": "宾语", "zh": "几个古老的城市", "note": "city 变 y 为 i 加 -es" }
+          ]
+        },
+        {
+          "id": "l03_s3",
+          "en": "A friendly waiter taught me a few local words.",
+          "zh": "一位友善的服务员教了我几个当地词。",
+          "pattern": "主语 + 谓语 + 间接宾语 + 直接宾语",
+          "chunks": [
+            { "text": "A friendly waiter", "role": "S", "roleLabel": "主语", "zh": "一位友善的服务员", "note": "friendly 是形容词，不是副词！" },
+            { "text": "taught", "role": "V", "roleLabel": "谓语动词", "zh": "教了", "note": "teach 的不规则过去式" },
+            { "text": "me", "role": "O", "roleLabel": "间接宾语", "zh": "我", "note": "双宾语结构 teach sb. sth. 中的人（宾格）" },
+            { "text": "a few local words.", "role": "O", "roleLabel": "直接宾语", "zh": "几个当地词", "note": "a few 修饰可数名词复数" }
+          ]
+        },
+        {
+          "id": "l03_s4",
+          "en": "Then he lent me a small guidebook.",
+          "zh": "然后他借给了我一本小旅游指南。",
+          "pattern": "时间衔接 + 主语 + 谓语 + 间接宾语 + 直接宾语",
+          "chunks": [
+            { "text": "Then", "role": "C", "roleLabel": "顺序衔接", "zh": "然后", "note": "衔接前后动作顺序" },
+            { "text": "he", "role": "S", "roleLabel": "主语", "zh": "他", "note": "代词主格" },
+            { "text": "lent", "role": "V", "roleLabel": "谓语动词", "zh": "借出", "note": "lend 的不规则过去式，lend sb. sth." },
+            { "text": "me", "role": "O", "roleLabel": "间接宾语", "zh": "我", "note": "双宾语中的人" },
+            { "text": "a small guidebook.", "role": "O", "roleLabel": "直接宾语", "zh": "一本小指南", "note": "双宾语中的物" }
+          ]
+        },
+        {
+          "id": "l03_s5",
+          "en": "On the last day, I made a big decision.",
+          "zh": "在最后一天，我做了一个重大决定。",
+          "pattern": "时间状语 + 主语 + 谓语 + 宾语",
+          "chunks": [
+            { "text": "On the last day,", "role": "M", "roleLabel": "时间状语", "zh": "在最后一天", "note": "具体某一天用介词 on" },
+            { "text": "I", "role": "S", "roleLabel": "主语", "zh": "我", "note": "主语" },
+            { "text": "made", "role": "V", "roleLabel": "谓语动词", "zh": "做出了", "note": "make 的过去式" },
+            { "text": "a big decision.", "role": "O", "roleLabel": "宾语", "zh": "一个重大决定", "note": "decide 的名词形式 decision" }
+          ]
+        },
+        {
+          "id": "l03_s6",
+          "en": "I bought thirty cards, but I did not send a single one.",
+          "zh": "我买了三十张明信片，但一张也没寄出去。",
+          "pattern": "分句1 + 转折连词 + 分句2",
+          "chunks": [
+            { "text": "I", "role": "S", "roleLabel": "主语1", "zh": "我", "note": "前半句主语" },
+            { "text": "bought", "role": "V", "roleLabel": "谓语1", "zh": "买了", "note": "buy 的不规则过去式" },
+            { "text": "thirty cards,", "role": "O", "roleLabel": "宾语1", "zh": "三十张卡片", "note": "复数名词" },
+            { "text": "but", "role": "C", "roleLabel": "转折连词", "zh": "但是", "note": "连接前后转折分句" },
+            { "text": "I did not send", "role": "V", "roleLabel": "否定谓语2", "zh": "我没有寄出", "note": "一般过去时否定 did not + 原形" },
+            { "text": "a single one.", "role": "O", "roleLabel": "宾语2", "zh": "哪怕一张", "note": "one 指代前文提到的 card" }
+          ]
+        }
+      ]
+    }
+  ]
+}
