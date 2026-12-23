@@ -26,20 +26,24 @@ export async function loadSubjectData(subjectId = null) {
 
   const vocabPacks = subject.packs.filter((p) => p.module === 'vocab');
   const passagePacks = subject.packs.filter((p) => p.module === 'passages');
+  const grammarPacks = subject.packs.filter((p) => p.module === 'grammar_basics');
 
-  const [vocabResults, passageResults] = await Promise.all([
+  const [vocabResults, passageResults, grammarResults] = await Promise.all([
     Promise.all(vocabPacks.map((p) => fetchJson(p.url))),
     Promise.all(passagePacks.map((p) => fetchJson(p.url))),
+    Promise.all(grammarPacks.map((p) => fetchJson(p.url))),
   ]);
 
   const vocabItems = vocabResults.flatMap((pack) => pack.items || []);
   const passages = passageResults.flatMap((pack) => pack.passages || []);
+  const grammarLessons = grammarResults.flatMap((pack) => pack.lessons || []);
 
   return {
     manifest,
     subject,
     vocabItems,
     passages,
+    grammarLessons,
     vocabMap: new Map(vocabItems.map((item) => [item.id, item])),
     passageMap: new Map(passages.map((p) => [p.id, p])),
   };

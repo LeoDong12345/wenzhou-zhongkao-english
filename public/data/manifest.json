@@ -8,6 +8,12 @@
       "subtitle": "全省统一命题 · 满分 120 分",
       "packs": [
         {
+          "id": "zj_zk_grammar_basics_6",
+          "module": "grammar_basics",
+          "title": "中考保底基础语法微课（6讲）",
+          "url": "/data/grammar_basics.json"
+        },
+        {
           "id": "zj_zk_core_30",
           "module": "vocab",
           "title": "高频易变形核心词（MVP 30词）",

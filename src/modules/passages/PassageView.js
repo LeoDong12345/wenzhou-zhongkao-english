@@ -30,6 +30,9 @@ export function mountPassageView(
   let resultsMap = {}; // { [blankIndex]: { isCorrect, userAnswer, blank } }
   let activeExplainIndex = null;
   let showTranslation = false;
+  let beginnerHelp = false;
+  let showPreTranslation = false;
+  let activeHintBlank = null;
 
   function getPassage() {
     return passages.find((p) => p.id === activePassageId) || passages[0];
@@ -41,6 +44,8 @@ export function mountPassageView(
     resultsMap = {};
     activeExplainIndex = null;
     showTranslation = false;
+    showPreTranslation = false;
+    activeHintBlank = null;
     const p = getPassage();
     selectedBlankIndex = p?.blanks?.[0]?.index || 1;
     if (!keepPassage && passages[0]) {
@@ -206,18 +211,78 @@ export function mountPassageView(
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
             <span>${MODE_META.find((m) => m.id === mode)?.desc || ''}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              ${
+                !submitted
+                  ? `<button id="toggle-beginner-help" type="button" class="rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                      beginnerHelp
+                        ? 'border-amber-500 bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }">🛟 新手扶手：${beginnerHelp ? '已开启' : '关闭'}</button>`
+                  : ''
+              }
+              ${
+                mode === 'vocab' && !submitted
+                  ? `
+                <div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5 text-[11px]">
+                  <button data-hint="both" class="rounded-md px-2 py-1 ${vocabHintStyle === 'both' ? 'bg-teal-700 text-white' : ''}">中文+首字母</button>
+                  <button data-hint="zh" class="rounded-md px-2 py-1 ${vocabHintStyle === 'zh' ? 'bg-teal-700 text-white' : ''}">仅中文</button>
+                  <button data-hint="letter" class="rounded-md px-2 py-1 ${vocabHintStyle === 'letter' ? 'bg-teal-700 text-white' : ''}">仅首字母</button>
+                </div>`
+                  : ''
+              }
+            </div>
+          </div>
+        </div>
+
+        ${
+          beginnerHelp && !submitted
+            ? `
+          <div class="card border-amber-500/35 bg-amber-500/5 p-4 space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-amber-800 dark:text-amber-300">🛟 新手扶手已开启（卡壳随时点提示，不用硬猜）</span>
+              <div class="flex flex-wrap gap-2">
+                <button id="toggle-pre-trans" type="button" class="rounded-lg border border-amber-500/40 bg-[var(--bg-surface)] px-2.5 py-1 font-semibold text-amber-800 dark:text-amber-300">
+                  ${showPreTranslation ? '收起中文大意' : '先看中文大意'}
+                </button>
+                <button id="request-step-hint" type="button" class="rounded-lg bg-amber-600 px-3 py-1 font-semibold text-white hover:bg-amber-700">
+                  💡 提示下一空
+                </button>
+              </div>
+            </div>
             ${
-              mode === 'vocab' && !submitted
-                ? `
-              <div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5 text-[11px]">
-                <button data-hint="both" class="rounded-md px-2 py-1 ${vocabHintStyle === 'both' ? 'bg-teal-700 text-white' : ''}">中文+首字母</button>
-                <button data-hint="zh" class="rounded-md px-2 py-1 ${vocabHintStyle === 'zh' ? 'bg-teal-700 text-white' : ''}">仅中文</button>
-                <button data-hint="letter" class="rounded-md px-2 py-1 ${vocabHintStyle === 'letter' ? 'bg-teal-700 text-white' : ''}">仅首字母</button>
-              </div>`
+              showPreTranslation && passage.translation
+                ? `<p class="rounded-xl bg-[var(--bg-surface)] p-3 leading-relaxed text-[var(--text-secondary)] border border-[var(--border-subtle)]">${escapeHtml(
+                    passage.translation
+                  )}</p>`
+                : ''
+            }
+            ${
+              activeHintBlank
+                ? (() => {
+                    const hb = blanksMap.get(activeHintBlank);
+                    if (!hb) return '';
+                    return `<div class="rounded-xl bg-[var(--bg-surface)] p-3 border border-amber-500/30 space-y-1">
+                      <p class="font-semibold text-[var(--text-primary)]">💡 第 ${hb.index} 空小提示：考点「${escapeHtml(
+                        hb.grammarTag
+                      )}」</p>
+                      <p class="text-[var(--text-secondary)]">中文意思：<strong>${escapeHtml(
+                        hb.modes?.vocab?.zhHint || ''
+                      )}</strong> · 首字母：<strong>${escapeHtml(
+                        hb.modes?.vocab?.firstLetter || ''
+                      )}</strong>${
+                        hb.modes?.grammar?.prompt
+                          ? ` · 原形：<strong>${escapeHtml(hb.modes.grammar.prompt)}</strong>`
+                          : ' · 无原形提示（常考冠词/介词/连词）'
+                      }</p>
+                    </div>`;
+                  })()
                 : ''
             }
           </div>
-        </div>
+        `
+            : ''
+        }
 
         <!-- 短文正文区 -->
         <article class="card p-5 sm:p-7 space-y-4">
@@ -461,6 +526,29 @@ export function mountPassageView(
 
     container.querySelector('#toggle-translation')?.addEventListener('click', () => {
       showTranslation = !showTranslation;
+      render();
+    });
+
+    container.querySelector('#toggle-beginner-help')?.addEventListener('click', () => {
+      beginnerHelp = !beginnerHelp;
+      if (!beginnerHelp) {
+        showPreTranslation = false;
+        activeHintBlank = null;
+      }
+      render();
+    });
+
+    container.querySelector('#toggle-pre-trans')?.addEventListener('click', () => {
+      showPreTranslation = !showPreTranslation;
+      render();
+    });
+
+    container.querySelector('#request-step-hint')?.addEventListener('click', () => {
+      const target =
+        mode === 'cloze'
+          ? selectedBlankIndex
+          : passage.blanks.find((b) => !(answers[b.index] || '').trim())?.index || passage.blanks[0]?.index;
+      activeHintBlank = target;
       render();
     });
   }

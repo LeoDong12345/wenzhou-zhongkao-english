@@ -2,14 +2,15 @@ import './styles/main.css';
 import { initTheme, toggleTheme, store } from './core/store.js';
 import { loadSubjectData } from './core/dataLoader.js';
 import { stopSpeaking } from './services/speech.js';
+import { mountFoundationView } from './modules/learn/FoundationView.js';
 import { mountVocabView } from './modules/vocab/VocabView.js';
 import { mountPassageView } from './modules/passages/PassageView.js';
 import { mountStatsView } from './modules/stats/StatsView.js';
 
-const VALID_ROUTES = ['vocab', 'passages', 'stats'];
+const VALID_ROUTES = ['learn', 'vocab', 'passages', 'stats'];
 
 let appData = null;
-let currentRoute = 'vocab';
+let currentRoute = 'learn';
 let currentCleanup = null;
 
 function updateNavUI() {
@@ -31,7 +32,7 @@ function updateNavUI() {
 }
 
 function navigate(route, params = {}) {
-  const target = VALID_ROUTES.includes(route) ? route : 'vocab';
+  const target = VALID_ROUTES.includes(route) ? route : 'learn';
   currentRoute = target;
   if (window.location.hash !== `#${target}`) {
     window.history.replaceState(null, '', `#${target}`);
@@ -48,7 +49,13 @@ function navigate(route, params = {}) {
   const main = document.getElementById('main-content');
   if (!main || !appData) return;
 
-  if (target === 'vocab') {
+  if (target === 'learn') {
+    currentCleanup = mountFoundationView(main, {
+      vocabItems: appData.vocabItems,
+      grammarLessons: appData.grammarLessons || [],
+      navigate,
+    });
+  } else if (target === 'vocab') {
     currentCleanup = mountVocabView(main, {
       vocabItems: appData.vocabItems,
       initialFilter: params.initialFilter || 'all',
@@ -99,7 +106,7 @@ async function bootstrap() {
     if (subEl && appData.subject?.subtitle) subEl.textContent = appData.subject.subtitle;
 
     const initialHash = window.location.hash.replace(/^#/, '');
-    navigate(VALID_ROUTES.includes(initialHash) ? initialHash : 'vocab');
+    navigate(VALID_ROUTES.includes(initialHash) ? initialHash : 'learn');
   } catch (err) {
     const main = document.getElementById('main-content');
     if (main) {

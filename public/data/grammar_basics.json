@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "english",
+  "module": "grammar_basics",
+  "packId": "zj_zk_grammar_basics_6",
+  "title": "浙江中考保底语法微课（6大必拿分基础点）",
+  "updatedAt": "2026-12-23",
+  "lessons": [
+    {
+      "id": "g_articles",
+      "title": "冠词 a / an / the",
+      "tag": "冠词",
+      "estimatedMin": "1分钟",
+      "mantra": "辅音音素用 a，元音音素用 an；特指、最高级、独一无二都用 the。",
+      "rules": [
+        "看发音不看字母：an hour（h 不发音）、an honest boy；a useful book（u 发 /juː/ 是辅音）。",
+        "泛指“一个”用 a / an；再次提到或特指“这个/那个”用 the。",
+        "固定搭配直接记：make a mistake（犯错）、play the piano（乐器加 the）、play basketball（球类不加 the）。"
+      ],
+      "examples": [
+        { "good": "I made a small mistake.", "bad": "I made an small mistake.", "note": "small 以辅音音素 /s/ 开头，用 a" },
+        { "good": "It took me an hour to finish it.", "bad": "It took me a hour to finish it.", "note": "hour 中 h 不发音，以元音 /aʊ/ 开头，用 an" }
+      ],
+      "miniQuiz": [
+        {
+          "question": "My brother wants to be ___ honest doctor in the future.",
+          "options": ["a", "an", "the", "/"],
+          "answer": "an",
+          "hint": "读一下 honest，首字母 h 发音吗？",
+          "explain": "honest 首字母 h 不发音，以元音音素 /ɒ/ 开头，泛指“一名诚实的医生”用 an。"
+        },
+        {
+          "question": "This is ___ useful dictionary for middle school students.",
+          "options": ["a", "an", "the", "/"],
+          "answer": "a",
+          "hint": "useful 的开头读音是 /juː/（辅音音素）。",
+          "explain": "useful 虽然以字母 u 开头，但发音以半元音/辅音 /j/ 开头，故用 a。"
+        },
+        {
+          "question": "Don't worry. Everyone can make ___ mistake sometimes.",
+          "options": ["a", "an", "the", "/"],
+          "answer": "a",
+          "hint": "回忆固定搭配：make ___ mistake。",
+          "explain": "make a mistake 是中考高频固定搭配，意为“犯错”。"
+        }
+      ]
+    },
+    {
+      "id": "g_plurals",
+      "title": "名词单复数高频变形",
+      "tag": "名词复数",
+      "estimatedMin": "1分钟",
+      "mantra": "一般直接加 -s；以 f/fe 结尾多变 -ves；特殊词 child/man/tooth 单独背。",
+      "rules": [
+        "以 s, x, ch, sh 结尾加 -es（buses, boxes, watches）。",
+        "辅音字母 + y 结尾，变 y 为 i 加 -es（stories, families）。",
+        "以 f / fe 结尾常变 f/fe 为 v 再加 -es（leaf → leaves, knife → knives）。",
+        "有生命以 o 结尾常见加 -es：hero → heroes, tomato → tomatoes, potato → potatoes。"
+      ],
+      "examples": [
+        { "good": "Autumn leaves fall on the ground.", "bad": "Autumn leafs fall on the ground.", "note": "leaf 变 f 为 v 再加 -es → leaves" },
+        { "good": "Many children love reading here.", "bad": "Many childs love reading here.", "note": "child 是不规则复数 → children" }
+      ],
+      "miniQuiz": [
+        {
+          "question": "In autumn, golden ___ (leaf) cover the quiet road.",
+          "options": ["leafs", "leaves", "leafes", "leave"],
+          "answer": "leaves",
+          "hint": "以 f 结尾的名词，通常要把 f 变成什么？",
+          "explain": "leaf 以 f 结尾，复数需变 f 为 v 再加 -es，即 leaves。"
+        },
+        {
+          "question": "Those firefighters are real ___ (hero) in our hearts.",
+          "options": ["heros", "heroes", "heroies", "hero"],
+          "answer": "heroes",
+          "hint": "口诀：黑人英雄爱吃西红柿和土豆（加 -es）。",
+          "explain": "hero 复数加 -es，构成 heroes。"
+        },
+        {
+          "question": "The park is full of happy ___ (child) on weekends.",
+          "options": ["childs", "childes", "children", "childrens"],
+          "answer": "children",
+          "hint": "child 是不规则复数，注意不要再多加 s。",
+          "explain": "child 的不规则复数是 children，本身已是复数形式。"
+        }
+      ]
+    },
+    {
+      "id": "g_adj_adv",
+      "title": "形容词 vs 副词（-ly 怎么加）",
+      "tag": "形容词变副词",
+      "estimatedMin": "1分钟",
+      "mantra": "名词前面/系动词后面用形容词；修饰动词动作必须用副词（多加 -ly）。",
+      "rules": [
+        "系动词（be / feel / look / sound / become）后接形容词：feel proud, look happy。",
+        "实义动词（run / work / listen / rain）需用副词修饰：work carefully, rain heavily。",
+        "变形小陷阱：辅音+y 结尾变 y 为 i 加 -ly（lucky → luckily, easy → easily）；true 去 e 加 -ly（truly）。"
+      ],
+      "examples": [
+        { "good": "She listens carefully in class.", "bad": "She listens careful in class.", "note": "修饰动词 listens，必须用副词 carefully" },
+        { "good": "I felt really proud of my hometown.", "bad": "I felt really proudly of my hometown.", "note": "felt 是系动词，后面直接用形容词 proud" }
+      ],
+      "miniQuiz": [
+        {
+          "question": "It rained ___ (heavy) yesterday afternoon.",
+          "options": ["heavy", "heavily", "heavier", "heavyly"],
+          "answer": "heavily",
+          "hint": "这里修饰动词 rained，且 heavy 以辅音+y 结尾。",
+          "explain": "修饰动词 rained 用副词，heavy 变 y 为 i 加 -ly 构成 heavily。"
+        },
+        {
+          "question": "___ (lucky), we caught the last bus home.",
+          "options": ["Lucky", "Luck", "Luckily", "Unlucky"],
+          "answer": "Luckily",
+          "hint": "放句首修饰整句话，意为“幸运的是”。",
+          "explain": "句首作状语修饰全句需用副词 Luckily。"
+        },
+        {
+          "question": "Read every question ___ (careful) before answering.",
+          "options": ["care", "careful", "carefully", "careless"],
+          "answer": "carefully",
+          "hint": "修饰动词 Read，表示“仔细地读”。",
+          "explain": "careful 直接加 -ly 变为副词 carefully（注意双写 l）。"
+        }
+      ]
+    },
+    {
+      "id": "g_past_tense",
+      "title": "一般过去时（看时间词秒判断）",
+      "tag": "一般过去时",
+      "estimatedMin": "1分钟",
+      "mantra": "看到 yesterday / last... / ...ago，或并列动词用了过去式，动词立刻变过去式。",
+      "rules": [
+        "常见时间标志：yesterday, last summer, last month, two days ago, in 2022。",
+        "and 并列原则：visited and decided（前面是过去式，后面也要一致）。",
+        "高频易错拼写：plan → planned（双写 n）、prefer → preferred（双写 r）、teach → taught、choose → chose。"
+      ],
+      "examples": [
+        { "good": "Last month, our club planned a project.", "bad": "Last month, our club planed a project.", "note": "plan 重读闭音节，双写 n 再加 -ed" },
+        { "good": "He smiled and encouraged me.", "bad": "He smiled and encourage me.", "note": "and 连接两个并列过去动作，时态保持一致" }
+      ],
+      "miniQuiz": [
+        {
+          "question": "Last summer, I visited Wenzhou and ___ (decide) to learn blue calico.",
+          "options": ["decide", "decides", "decided", "deciding"],
+          "answer": "decided",
+          "hint": "句首有 Last summer，且前面用了 visited。",
+          "explain": "描述去年夏天的动作，与 visited 并列用一般过去时 decided。"
+        },
+        {
+          "question": "My grandfather ___ (teach) me calligraphy when I was six.",
+          "options": ["teached", "taught", "teaches", "teaching"],
+          "answer": "taught",
+          "hint": "teach 是不规则动词，不要直接加 -ed。",
+          "explain": "teach 的不规则过去式是 taught。"
+        },
+        {
+          "question": "We ___ (plan) a green campus activity last week.",
+          "options": ["planed", "planned", "planning", "plans"],
+          "answer": "planned",
+          "hint": "plan 是重读闭音节词，过去式要双写尾字母。",
+          "explain": "plan 双写 n 加 -ed，即 planned。"
+        }
+      ]
+    },
+    {
+      "id": "g_prepositions",
+      "title": "高频介词 in / on / at / of",
+      "tag": "介词搭配",
+      "estimatedMin": "1分钟",
+      "mantra": "年月季节大地方用 in，具体某天用 on，具体时刻用 at，“……的”用 of。",
+      "rules": [
+        "in：in 2026, in autumn, in the morning, in Wenzhou。",
+        "on：on Sunday, on June 1st, on a rainy morning（具体到某天早晚也用 on）。",
+        "at：at 7:30, at noon, at night。",
+        "of：the importance of..., two hours of hard work, be proud of..."
+      ],
+      "examples": [
+        { "good": "After two hours of hard work, I finished it.", "bad": "After two hours in hard work, I finished it.", "note": "two hours of... 表示“两小时的……”" },
+        { "good": "We have an English exam on Friday morning.", "bad": "We have an English exam in Friday morning.", "note": "具体到星期五的早上，用 on" }
+      ],
+      "miniQuiz": [
+        {
+          "question": "After two hours ___ hard work, we cleaned the whole park.",
+          "options": ["of", "in", "at", "on"],
+          "answer": "of",
+          "hint": "表示“两小时的辛勤劳动”。",
+          "explain": "介词 of 表示所属或量度关系，two hours of hard work。"
+        },
+        {
+          "question": "We are really proud ___ our school volunteers.",
+          "options": ["in", "at", "of", "for"],
+          "answer": "of",
+          "hint": "固定搭配：be proud ___（为……感到自豪）。",
+          "explain": "be proud of 是浙江中考超高频固定短语。"
+        },
+        {
+          "question": "The art festival will start ___ 9:00 a.m. tomorrow.",
+          "options": ["in", "on", "at", "of"],
+          "answer": "at",
+          "hint": "9:00 a.m. 是具体时刻点。",
+          "explain": "具体时刻点前面用介词 at。"
+        }
+      ]
+    },
+    {
+      "id": "g_pronouns",
+      "title": "人称代词与物主代词速查",
+      "tag": "代词用法",
+      "estimatedMin": "1分钟",
+      "mantra": "动词前用主格（I/he/they），动词或介词后用宾格（me/him/them），名词前用形物代（my/his/their）。",
+      "rules": [
+        "主格作主语：He taught me.（他在动词前）",
+        "宾格跟在动词/介词后：encourage me, listen to him, help them。",
+        "形容词性物主代词必须带名词：my book, their school, our hometown。"
+      ],
+      "examples": [
+        { "good": "The teacher encouraged me not to give up.", "bad": "The teacher encouraged I not to give up.", "note": "动词 encouraged 后必须用宾格 me" },
+        { "good": "We love our hometown very much.", "bad": "We love us hometown very much.", "note": "名词 hometown 前用形容词性物主代词 our" }
+      ],
+      "miniQuiz": [
+        {
+          "question": "My parents always encourage ___ (I) to try new things.",
+          "options": ["I", "me", "my", "mine"],
+          "answer": "me",
+          "hint": "在动词 encourage 后面，应该用主格还是宾格？",
+          "explain": "动词 encourage 后作宾语，用宾格 me。"
+        },
+        {
+          "question": "Please follow the traffic rules for ___ (you) own safety.",
+          "options": ["you", "your", "yours", "yourself"],
+          "answer": "your",
+          "hint": "后面有名词 own safety，需要修饰名词的物主代词。",
+          "explain": "名词短语 own safety 前用形容词性物主代词 your。"
+        },
+        {
+          "question": "Jack is helpful, so everyone in our class likes ___ (he).",
+          "options": ["he", "his", "him", "himself"],
+          "answer": "him",
+          "hint": "动词 likes 后面作宾语。",
+          "explain": "动词 likes 后用宾格 him。"
+        }
+      ]
+    }
+  ]
+}

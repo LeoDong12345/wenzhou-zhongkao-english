@@ -9,6 +9,8 @@ function createInitialState() {
     vocabStatus: {}, // { [vocabId]: { level: 'known'|'fuzzy'|'unknown', wrongCount: number, lastSeen: 'YYYY-MM-DD' } }
     passageMistakes: {}, // { [key]: { key, passageId, blankIndex, mode, grammarTag, lastWrongAnswer, correctAnswer, wrongCount, resolved, updatedAt } }
     dailyLog: {}, // { ['YYYY-MM-DD']: { vocabReviewed: number, formsDrilled: number, passagesCompleted: number, mistakesFixed: number } }
+    completedStages: [], // ['stage_1', ...] 基础词汇 5 词微闯关通关记录
+    completedLessons: [], // ['g_articles', ...] 保底语法微课通关记录
   };
 }
 
@@ -34,6 +36,8 @@ class StudyStore {
         vocabStatus: parsed.vocabStatus || {},
         passageMistakes: parsed.passageMistakes || {},
         dailyLog: parsed.dailyLog || {},
+        completedStages: Array.isArray(parsed.completedStages) ? parsed.completedStages : [],
+        completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
       };
     } catch {
       return createInitialState();
@@ -197,6 +201,37 @@ class StudyStore {
       .sort((a, b) => b.count - a.count);
   }
 
+  markStageCompleted(stageId) {
+    if (!this.state.completedStages.includes(stageId)) {
+      this.state.completedStages.push(stageId);
+    }
+    this._ensureToday().vocabReviewed += 5;
+    this._save();
+  }
+
+  isStageCompleted(stageId) {
+    return this.state.completedStages.includes(stageId);
+  }
+
+  getCompletedStagesCount() {
+    return this.state.completedStages.length;
+  }
+
+  markLessonCompleted(lessonId) {
+    if (!this.state.completedLessons.includes(lessonId)) {
+      this.state.completedLessons.push(lessonId);
+    }
+    this._save();
+  }
+
+  isLessonCompleted(lessonId) {
+    return this.state.completedLessons.includes(lessonId);
+  }
+
+  getCompletedLessonsCount() {
+    return this.state.completedLessons.length;
+  }
+
   exportBackup() {
     return JSON.stringify(
       {
@@ -221,6 +256,8 @@ class StudyStore {
       vocabStatus: payload.vocabStatus || {},
       passageMistakes: payload.passageMistakes || {},
       dailyLog: payload.dailyLog || {},
+      completedStages: Array.isArray(payload.completedStages) ? payload.completedStages : [],
+      completedLessons: Array.isArray(payload.completedLessons) ? payload.completedLessons : [],
     };
     this._save();
   }
