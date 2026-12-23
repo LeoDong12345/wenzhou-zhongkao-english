@@ -59,7 +59,10 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
   let activeLessonId = lessons[0]?.id || null;
   let sentenceIdx = 0;
   let sphereMode = 'explore'; // 'explore' | 'assemble'
-  let selectedChunkIdx = 0;
+  let selectedChunkIdx = null;
+  let revealedChunks = new Set();
+  let typingInput = '';
+  let typingFeedback = null;
   let assembledIndices = [];
   let assembleFeedback = null;
   let showPasteStudio = false;
@@ -239,8 +242,46 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
     tick();
   }
 
+  function normalizeText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/[.,!?;:'"()]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function evaluateTypedSentence(rawInput, targetSentence) {
+    const userNorm = normalizeText(rawInput);
+    const targetNorm = normalizeText(targetSentence);
+    if (!userNorm) {
+      return { ok: false, message: '请先输入英文句子再点校验哦 💡' };
+    }
+    if (userNorm === targetNorm) {
+      return { ok: true, message: '✓ 拼写完全正确！整句语序和单词都掌握啦 🎉' };
+    }
+    const uWords = userNorm.split(' ');
+    const tWords = targetNorm.split(' ');
+    const matched = tWords.filter((w, i) => uWords[i] === w).length;
+    const diffHtml = tWords
+      .map((tw, i) => {
+        if (uWords[i] === tw) {
+          return `<span class="rounded bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300">${escapeHtml(tw)}</span>`;
+        }
+        return `<span class="rounded bg-rose-500/15 px-1.5 py-0.5 font-semibold text-rose-700 dark:text-rose-300">${escapeHtml(uWords[i] || '___')}</span>`;
+      })
+      .join(' ');
+    return {
+      ok: false,
+      message: `已答对 ${matched} / ${tWords.length} 个词，红色位置可以点下方语块翻开核对：`,
+      diffHtml,
+    };
+  }
+
   function resetSentenceState() {
-    selectedChunkIdx = 0;
+    selectedChunkIdx = null;
+    revealedChunks = new Set();
+    typingInput = '';
+    typingFeedback = null;
     assembledIndices = [];
     assembleFeedback = null;
   }
@@ -267,8 +308,10 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
     const coords = fibonacciSpherePoints(sphereNodes.length);
     const nodesData = sphereNodes.map((n, i) => ({ ...n, ...coords[i] }));
 
-    const activeChunk = chunks[selectedChunkIdx] || chunks[0];
-    const activeStyle = getRoleStyle(activeChunk?.role);
+    const activeChunk =
+      selectedChunkIdx !== null && revealedChunks.has(selectedChunkIdx) ? chunks[selectedChunkIdx] : null;
+    const activeStyle = activeChunk ? getRoleStyle(activeChunk.role) : null;
+    const allRevealed = chunks.length > 0 && revealedChunks.size >= chunks.length;
     const isAssembledComplete = assembledIndices.length === chunks.length;
     const isDark = document.documentElement.classList.contains('dark');
 
@@ -468,27 +511,84 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
               </button>
             </div>
 
-            <div class="flex flex-wrap gap-2">
-              ${chunks
-                .map((c, idx) => {
-                  const st = getRoleStyle(c.role);
-                  const active = idx === selectedChunkIdx;
-                  return `
-                  <button
-                    type="button"
-                    data-pick-chunk="${idx}"
-                    class="rounded-xl border px-3 py-2 text-left transition ${active ? 'ring-2 ring-teal-600' : ''}"
-                    style="background:${st.bg};border-color:${st.border}"
-                  >
-                    <div class="text-[10px] font-semibold" style="color:${isDark ? st.darkText : st.text}">${escapeHtml(c.roleLabel)}</div>
-                    <div class="text-sm font-bold">${escapeHtml(c.text)}</div>
-                  </button>`;
-                })
-                .join('')}
+            <!-- 中间打字默写输入区 -->
+            <form id="typing-sentence-form" class="space-y-2.5">
+              <div class="flex flex-col gap-2 sm:flex-row">
+                <input
+                  id="typing-sentence-input"
+                  type="text"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  value="${escapeHtml(typingInput)}"
+                  placeholder="看中文释义或转一转词云球，在这里试着打出整句英文..."
+                  class="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] outline-none focus:border-teal-600"
+                />
+                <div class="flex gap-2">
+                  <button type="submit" class="flex-1 sm:flex-none rounded-xl bg-teal-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-teal-800 active:scale-95">
+                    校验打字
+                  </button>
+                  ${
+                    typingInput
+                      ? `<button id="clear-typing-btn" type="button" class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 text-xs font-medium text-[var(--text-secondary)]">清空</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+              ${
+                typingFeedback
+                  ? `
+                <div class="rounded-xl border p-3 text-xs space-y-1.5 ${
+                  typingFeedback.ok
+                    ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
+                    : 'border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-200'
+                }">
+                  <p class="font-bold">${escapeHtml(typingFeedback.message)}</p>
+                  ${typingFeedback.diffHtml ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${typingFeedback.diffHtml}</div>` : ''}
+                </div>
+              `
+                  : ''
+              }
+            </form>
+
+            <!-- 下方遮挡式语法语块卡片（默认遮挡，点击逐个翻开） -->
+            <div class="space-y-2 border-t border-[var(--border-subtle)] pt-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+                <span>点击下方语法语块翻开提示（已翻开 ${revealedChunks.size} / ${chunks.length}）</span>
+                <button id="toggle-reveal-all" type="button" class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-semibold text-teal-700 hover:bg-[var(--bg-muted)] dark:text-teal-300">
+                  ${allRevealed ? '🙈 全部遮挡' : '👁 全部显示'}
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                ${chunks
+                  .map((c, idx) => {
+                    const st = getRoleStyle(c.role);
+                    const isRev = revealedChunks.has(idx);
+                    const active = isRev && idx === selectedChunkIdx;
+                    return `
+                    <button
+                      type="button"
+                      data-pick-chunk="${idx}"
+                      class="rounded-xl border px-3 py-2 text-left transition active:scale-95 ${
+                        active ? 'ring-2 ring-teal-600' : ''
+                      } ${!isRev ? 'border-dashed' : ''}"
+                      style="background:${isRev ? st.bg : 'var(--bg-canvas)'};border-color:${st.border}"
+                    >
+                      <div class="text-[10px] font-semibold" style="color:${isDark ? st.darkText : st.text}">${escapeHtml(c.roleLabel)}</div>
+                      ${
+                        isRev
+                          ? `<div class="text-sm font-bold">${escapeHtml(c.text)}</div>`
+                          : `<div class="text-xs font-medium text-[var(--text-secondary)]">🔒 点击显示</div>`
+                      }
+                    </button>`;
+                  })
+                  .join('')}
+              </div>
             </div>
 
             ${
-              activeChunk
+              activeChunk && activeStyle
                 ? `
               <div class="rounded-xl border p-4 space-y-1.5" style="border-color:${activeStyle.border};background:${activeStyle.bg}">
                 <div class="flex items-center justify-between gap-2">
@@ -501,7 +601,7 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
                 <p class="text-xs text-[var(--text-secondary)]">💡 语法解析：${escapeHtml(activeChunk.note)}</p>
               </div>
             `
-                : ''
+                : `<p class="text-xs text-[var(--text-secondary)]">💡 提示：先试着在上面输入框默写整句；卡壳时点击任意遮挡的语块（或上方词云球）翻开提示与语法解析。</p>`
             }
           </div>
         `
@@ -573,6 +673,7 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
         if (!chunk) return;
 
         if (sphereMode === 'explore') {
+          revealedChunks.add(cIdx);
           selectedChunkIdx = cIdx;
           speakText(chunk.text);
           render();
@@ -662,11 +763,48 @@ export function mountChunkSphereView(container, { chunkLessons = [] }) {
 
     container.querySelectorAll('[data-pick-chunk]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        selectedChunkIdx = Number(btn.dataset.pickChunk);
-        const c = chunks[selectedChunkIdx];
+        const idx = Number(btn.dataset.pickChunk);
+        revealedChunks.add(idx);
+        selectedChunkIdx = idx;
+        const c = chunks[idx];
         if (c) speakText(c.text);
         render();
       });
+    });
+
+    container.querySelector('#toggle-reveal-all')?.addEventListener('click', () => {
+      if (allRevealed) {
+        revealedChunks = new Set();
+        selectedChunkIdx = null;
+      } else {
+        revealedChunks = new Set(chunks.map((_, i) => i));
+        if (selectedChunkIdx === null) selectedChunkIdx = 0;
+      }
+      render();
+    });
+
+    const typingInputEl = container.querySelector('#typing-sentence-input');
+    typingInputEl?.addEventListener('input', (e) => {
+      typingInput = e.target.value;
+    });
+
+    container.querySelector('#typing-sentence-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      typingInput = typingInputEl?.value || typingInput;
+      typingFeedback = evaluateTypedSentence(typingInput, sentence.en);
+      if (typingFeedback.ok) {
+        revealedChunks = new Set(chunks.map((_, i) => i));
+        speakText(sentence.en);
+      }
+      render();
+      container.querySelector('#typing-sentence-input')?.focus();
+    });
+
+    container.querySelector('#clear-typing-btn')?.addEventListener('click', () => {
+      typingInput = '';
+      typingFeedback = null;
+      render();
+      container.querySelector('#typing-sentence-input')?.focus();
     });
 
     container.querySelector('#speak-full-sent')?.addEventListener('click', () => speakText(sentence.en));
