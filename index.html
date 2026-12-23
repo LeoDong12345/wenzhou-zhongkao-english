@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <title>浙江中考英语 · 轻量备考精练</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='700' font-size='28'%3EZK%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body class="bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-teal-500/20">
+    <div id="app" class="min-h-dvh flex flex-col">
+      <!-- 顶部导航栏 -->
+      <header class="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md">
+        <div class="mx-auto flex h-14 max-w-4xl items-center justify-between px-4">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-700 text-xs font-bold tracking-tight text-white dark:bg-teal-600">
+              ZK
+            </span>
+            <div class="leading-tight">
+              <h1 id="app-title" class="text-sm font-bold sm:text-base">浙江中考英语</h1>
+              <p id="app-subtitle" class="text-[11px] text-[var(--text-secondary)]">打开即练 · 语篇提分闭环</p>
+            </div>
+          </div>
+
+          <!-- 桌面端导航 -->
+          <nav id="desktop-nav" class="hidden items-center gap-1 md:flex" aria-label="主导航">
+            <button data-route="vocab" class="nav-btn-desktop">词库快筛</button>
+            <button data-route="passages" class="nav-btn-desktop">语篇精练</button>
+            <button data-route="stats" class="nav-btn-desktop">
+              <span>错题统计</span>
+              <span id="nav-badge-desktop" class="ml-1.5 hidden rounded-full bg-rose-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">0</span>
+            </button>
+          </nav>
+
+          <!-- 主题切换按钮 -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="切换浅色或深色模式"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] active:scale-95"
+            title="切换护眼浅/深色模式"
+          >
+            <span id="theme-icon" class="text-base leading-none">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 主内容区（移动端底部留出导航高度） -->
+      <main id="main-content" class="mx-auto w-full max-w-4xl flex-1 px-4 pt-4 pb-24 md:py-6">
+        <div class="flex min-h-[50vh] items-center justify-center text-sm text-[var(--text-secondary)]">
+          正在加载题库数据...
+        </div>
+      </main>
+
+      <!-- 移动端底部固定导航 -->
+      <nav
+        id="mobile-nav"
+        aria-label="移动端主导航"
+        class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      >
+        <button data-route="vocab" class="nav-btn-mobile">
+          <span class="text-lg leading-none">📖</span>
+          <span class="mt-0.5 text-[11px] font-medium">词库快筛</span>
+        </button>
+        <button data-route="passages" class="nav-btn-mobile">
+          <span class="text-lg leading-none">✍️</span>
+          <span class="mt-0.5 text-[11px] font-medium">语篇精练</span>
+        </button>
+        <button data-route="stats" class="nav-btn-mobile relative">
+          <span class="text-lg leading-none">📊</span>
+          <span class="mt-0.5 text-[11px] font-medium">错题统计</span>
+          <span id="nav-badge-mobile" class="absolute top-1.5 right-6 hidden min-w-[18px] rounded-full bg-rose-600 px-1 text-center text-[10px] font-bold leading-[18px] text-white">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- 全局轻提示 Toast -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 translate-y-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200 dark:bg-slate-100 dark:text-slate-900 md:bottom-8"
+    ></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

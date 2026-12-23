@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "defaultSubject": "english",
+  "subjects": [
+    {
+      "id": "english",
+      "name": "浙江中考英语",
+      "subtitle": "全省统一命题 · 满分 120 分",
+      "packs": [
+        {
+          "id": "zj_zk_core_30",
+          "module": "vocab",
+          "title": "高频易变形核心词（MVP 30词）",
+          "url": "/data/vocab.json"
+        },
+        {
+          "id": "zj_zk_passages_demo",
+          "module": "passages",
+          "title": "浙江中考话题语篇（2篇·20空）",
+          "url": "/data/passages.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "english",
+  "module": "vocab",
+  "packId": "zj_zk_core_30",
+  "title": "浙江中考高频易变形核心词（MVP 30词）",
+  "updatedAt": "2026-12-22",
+  "items": [
+    {
+      "id": "v_decide",
+      "word": "decide",
+      "phonetic": "/dɪˈsaɪd/",
+      "pos": "v.",
+      "meaning": "决定；选定",
+      "forms": [
+        { "type": "past", "label": "过去式", "value": "decided", "tip": "以不发音 e 结尾直接加 -d" },
+        { "type": "pastParticiple", "label": "过去分词", "value": "decided", "tip": "同过去式" },
+        { "type": "noun", "label": "名词", "value": "decision", "tip": "去 de 加 -sion，常考 make a decision" }
+      ],
+      "collocations": [
+        { "en": "decide to do sth.", "zh": "决定做某事" },
+        { "en": "make a decision", "zh": "做决定" }
+      ],
+      "example_en": "She decided to join the school volunteer club this term.",
+      "example_zh": "她决定这学期加入学校志愿者社团。",
+      "topic": "校园生活",
+      "audio": null
+    },
+    {
+      "id": "v_lucky",
+      "word": "lucky",
+      "phonetic": "/ˈlʌki/",
+      "pos": "adj.",
+      "meaning": "幸运的",
+      "forms": [
+        { "type": "adv", "label": "副词", "value": "luckily", "tip": "辅音+y 结尾，变 y 为 i 加 -ly" },
+        { "type": "antonym", "label": "反义词", "value": "unlucky", "tip": "加否定前缀 un-" },
+        { "type": "noun", "label": "名词", "value": "luck", "tip": "不可数名词，good luck" },
+        { "type": "comparative", "label": "比较级", "value": "luckier", "tip": "变 y 为 i 加 -er" }
+      ],
+      "collocations": [
+        { "en": "be lucky enough to do sth.", "zh": "足够幸运能做某事" },
+        { "en": "Luckily, ...", "zh": "幸运的是（常放句首）" }
+      ],
+      "example_en": "Luckily, the rain stopped before we arrived at Yandang Mountain.",
+      "example_zh": "幸运的是，在我们到达雁荡山之前雨停了。",
+      "topic": "旅行与自然",
+      "audio": null
+    },
+    {
+      "id": "v_careful",
+      "word": "careful",
+      "phonetic": "/ˈkeəfl/",
+      "pos": "adj.",
+      "meaning": "仔细的；小心的",
+      "forms": [
+        { "type": "adv", "label": "副词", "value": "carefully", "tip": "直接加 -ly，注意双写 l" },
+        { "type": "antonym", "label": "反义词", "value": "careless", "tip": "将 -ful 改为 -less" },
+        { "type": "verb", "label": "动词/名词", "value": "care", "tip": "take care of / care about" }
+      ],
+      "collocations": [
+        { "en": "be careful with", "zh": "小心对待……" },
+        { "en": "listen carefully", "zh": "仔细听" }
+      ],
+      "example_en": "Read every question carefully before you write down the answer.",
+      "example_zh": "写下答案前要仔细阅读每一道题。",
+      "topic": "学习方法",
+      "audio": null
+    },
+    {
+      "id": "v_succeed",
+      "word": "succeed",
+      "phonetic": "/səkˈsiːd/",
+      "pos": "v.",
+      "meaning": "成功；达到目的",
+      "forms": [
+        { "type": "noun", "label": "名词", "value": "success", "tip": "作“成功”时不可数，作“成功的人/事”时可数" },
+        { "type": "adj", "label": "形容词", "value": "successful", "tip": "名词 success + -ful" },
+        { "type": "adv", "label": "副词", "value": "successfully", "tip": "successful + -ly（双写 l）" }
+      ],
+      "collocations": [
+        { "en": "succeed in doing sth.", "zh": "成功做某事" },
+        { "en": "achieve great success", "zh": "取得巨大成功" }
+      ],
+      "example_en": "After many tries, the team finally succeeded in solving the problem.",
+      "example_zh": "经过多次尝试，团队最终成功解决了这个问题。",
+      "topic": "个人成长",
+      "audio": null
+    },
+    {
+      "id": "v_choose",
+      "word": "choose",
+      "phonetic": "/tʃuːz/",
+      "pos": "v.",
+      "meaning": "选择；挑选",
+      "forms": [
+        { "type": "past", "label": "过去式", "value": "chose", "tip": "不规则变化：双 o 变单 o" },
+        { "type": "pastParticiple", "label": "过去分词", "value": "chosen", "tip": "在 chose 后加 -n" },
+        { "type": "noun", "label": "名词", "value": "choice", "tip": "have no choice but to do" }
+      ],
+      "collocations": [
+        { "en": "choose to do sth.", "zh": "选择做某事" },
+        { "en": "make a wise choice", "zh": "做出明智的选择" }
+      ],
+      "example_en": "You have no choice but to face the challenge bravely.",
+      "example_zh": "你别无选择，只能勇敢面对挑战。",
+      "topic": "个人成长",
+      "audio": null
+    },
+    {
+      "id": "v_write",
+      "word": "write",
+      "phonetic": "/raɪt/",
+      "pos": "v.",
+      "meaning": "写；写作",
+      "forms": [
+        { "type": "past", "label": "过去式", "value": "wrote", "tip": "不规则变化：i 变 o" },
+        { "type": "pastParticiple", "label": "过去分词", "value": "written", "tip": "注意双写 t！" },
+        { "type": "noun", "label": "名词（作家）", "value": "writer", "tip": "直接加 -r" },
+        { "type": "ing", "label": "现在分词", "value": "writing", "tip": "去 e 加 -ing，单写 t" }
+      ],
+      "collocations": [
+        { "en": "write down", "zh": "写下；记下" },
+        { "en": "be written by", "zh": "由……所写" }
+      ],
+      "example_en": "This famous poem was written by a Tang Dynasty poet.",
+      "example_zh": "这首名诗是一位唐代诗人所写。",
+      "topic": "传统文化",
+      "audio": null
+    },
+    {
+      "id": "v_invent",
+      "word": "invent",
+      "phonetic": "/ɪnˈvent/",
+      "pos": "v.",
+      "meaning": "发明；创造",
+      "forms": [
+        { "type": "noun", "label": "名词（发明物）", "value": "invention", "tip": "加后缀 -ion" },
+        { "type": "noun", "label": "名词（发明家）", "value": "inventor", "tip": "注意结尾是 -or 不是 -er" },
+        { "type": "past", "label": "过去式/过去分词", "value": "invented", "tip": "常考被动语态 was invented" }
+      ],
+      "collocations": [
+        { "en": "a great invention", "zh": "一项伟大的发明" },
+        { "en": "be invented in", "zh": "在……（年份/地点）被发明" }
+      ],
+      "example_en": "Paper-making is one of the greatest inventions in ancient China.",
+      "example_zh": "造纸术是中国古代最伟大的发明之一。",
+      "topic": "科技与发明",
+      "audio": null
+    },
+    {
+      "id": "v_develop",
+      "word": "develop",
+      "phonetic": "/dɪˈveləp/",
+      "pos": "v.",
+      "meaning": "发展；培养；养成",
+      "forms": [
+        { "type": "noun", "label": "名词", "value": "development", "tip": "直接加 -ment" },
+        { "type": "adj", "label": "形容词（发达的）", "value": "developed", "tip": "developed countries" },
+        { "type": "adj", "label": "形容词（发展中的）", "value": "developing", "tip": "developing countries" }
+      ],
+      "collocations": [
+        { "en": "with the development of", "zh": "随着……的发展" },
+        { "en": "develop a good habit", "zh": "养成好习惯" }
+      ],
+      "example_en": "With the development of AI, our daily life is changing rapidly.",
+      "example_zh": "随着人工智能的发展，我们的日常生活正在迅速变化。",
+      "topic": "科技与发明",
+      "audio": null
+    },
+    {
+      "id": "v_important",
+      "word": "important",
+      "phonetic": "/ɪmˈpɔːtnt/",
+      "pos": "adj.",
+      "meaning": "重要的",
+      "forms": [
+        { "type": "noun", "label": "名词", "value": "importance", "tip": "将 -t 变为 -ce" },
+        { "type": "antonym", "label": "反义词", "value": "unimportant", "tip": "加前缀 un-" },
+        { "type": "comparative", "label": "比较级", "value": "more important", "tip": "多音节形容词前加 more" }
+      ],
+      "collocations": [
+        { "en": "realize the importance of", "zh": "意识到……的重要性" },
+        { "en": "play an important role in", "zh": "在……中起重要作用" }
+      ],
+      "example_en": "More and more people realize the importance of protecting wetlands.",
+      "example_zh": "越来越多的人意识到保护湿地的重要性。",
+      "topic": "环保与自然",
+      "audio": null
+    },
+    {
+      "id": "v_different",
+      "word": "different",
+      "phonetic": "/ˈdɪfrənt/",
+      "pos": "adj.",
+      "meaning": "不同的；有差异的",
+      "forms": [
+        { "type": "noun", "label": "名词", "value": "difference", "tip": "将 -t 变为 -ce，复数 differences" },
+        { "type": "adv", "label": "副词", "value": "differently", "tip": "直接加 -ly" }
+      ],
+      "collocations": [
+        { "en": "be different from", "zh": "与……不同" },
+        { "en": "make a difference", "zh": "产生影响；起作用" }
+      ],
+      "example_en": "Even a small act of kindness can make a big difference.",
+      "example_zh": "即使是一个小小的善举也能带来巨大的改变。",
+      "topic": "人际与社会",
+      "audio": null
+    },
+    {
+      "id": "v_pollute",
+      "word": "pollute",
+      "phonetic": "/pəˈluːt/",
+      "pos": "v.",
+      "meaning": "污染",
+      "forms": [
+        { "type": "noun", "label": "名词", "value": "pollution", "tip": "去 e 加 -ion，不可数名词" },
+        { "type": "adj", "label": "形容词（受污染的）", "value": "polluted", "tip": "polluted rivers" }
+      ],
+      "collocations": [
+        { "en": "reduce air pollution", "zh": "减少空气污染" },
+        { "en": "be seriously polluted", "zh": "受到严重污染" }
+      ],
+      "example_en": "Taking public transport helps reduce air pollution in cities.",
+      "example_zh": "乘坐公共交通有助于减少城市空气污染。",
+      "topic": "环保与自然",
+      "audio": null
+    },
+    {
+      "id": "v_tradition",
+      "word": "tradition",
+      "phonetic": "/trəˈdɪʃn/",
+      "pos": "n.",
+      "meaning": "传统；惯例",
+      "forms": [
+        { "type": "adj", "label": "形容词", "value": "traditional", "tip": "名词 + -al" },
+        { "type": "adv", "label": "副词", "value": "traditionally", "tip": "traditional + -ly" }
+      ],
+      "collocations": [
+        { "en": "traditional Chinese culture", "zh": "中国传统文化" },
+        { "en": "keep the tradition alive", "zh": "让传统延续下去" }
+      ],
+      "example_en": "Dragon boat racing is a traditional activity in Wenzhou.",
+      "example_zh": "赛龙舟是温州的一项传统活动。",
+      "topic": "传统文化",
+      "audio": null
+    },
+    {
+      "id": "v_proud",
+      "word": "proud",
+      "phonetic": "/praʊd/",
+      "pos": "adj.",
+      "meaning": "自豪的；骄傲的",
+      "forms": [
+        { "type": "noun", "label": "名词", "value": "pride", "tip": "拼写变化较大：proud → pride" },
+        { "type": "adv", "label": "副词", "value": "proudly", "tip": "直接加 -ly" }
+      ],
+      "collocations": [
+        { "en": "be proud of", "zh": "为……感到自豪" },
+        { "en": "take pride in", "zh": "以……为傲（= be proud of）" }
+      ],
+      "example_en": "We take great pride in the rapid progress of our hometown.",
+      "example_zh": "我们为家乡的快速发展感到无比自豪。",
+      "topic": "家乡与社会",
+      "audio": null
+    },
+    {
+      "id": "v_safe",
+      "word": "safe",
+      "phonetic": "/seɪf/",
+      "pos": "adj.",
+      "meaning": "安全的",
+      "forms": [
+        { "type": "noun", "label": "名词", "value": "safety", "tip": "直接加 -ty，保留 e！" },
+        { "type": "adv", "label": "副词", "value": "safely", "tip": "直接加 -ly，保留 e！" },
+        { "type": "antonym", "label": "反义词", "value": "dangerous", "tip": "对应名词 danger" }
+      ],
+      "collocations": [
+        { "en": "road safety", "zh": "道路安全" },
+        { "en": "arrive safely", "zh": "安全抵达" }
+      ],
+      "example_en": "Please follow the traffic rules to ensure your own safety.",
+      "example_zh": "请遵守交通规则以确保自身安全。",
+      "topic": "安全与健康",
+      "audio": null
+    },
+    {
+      "id": "v_health",
+      "word": "health",
+      "phonetic": "/helθ/",
+      "pos": "n.",
+      "meaning": "健康",
+      "forms": [
+        { "type": "adj", "label": "形容词", "value": "healthy", "tip": "加后缀 -y" },
+        { "type": "antonym", "label": "反义词", "value": "unhealthy", "tip": "加前缀 un-" },
+        { "type": "adv", "label": "副词", "value": "healthily", "tip": "变 y 为 i 加 -ly" }
+      ],
+      "collocations": [
+        { "en": "stay healthy", "zh": "保持健康" },
+        { "en": "be good for one's health", "zh": "对某人的健康有益" }
+      ],
+      "example_en": "Eating healthily and exercising regularly keep us full of energy.",
+      "example_zh": "健康饮食和规律运动让我们精力充沛。",
+      "topic": "安全与健康",
+      "audio": null
+    },
+    {
+      "id": "v_true",
+      "word": "true",
+      "phonetic": "/truː/",
+      "pos": "adj.",
+      "meaning": "真实的；真正的",
+      "forms": [
+        { "type": "adv", "label": "副词", "value": "truly", "tip": "极易错：去 e 加 -ly！" },
+        { "type": "noun", "label": "名词", "value": "truth", "tip": "去 e 加 -th，tell the truth" }
+      ],
+      "collocations": [
+        { "en": "come true", "zh": "实现" },
+        { "en": "tell the truth", "zh": "说实话" }
+      ],
+      "example_en": "I am truly thankful to my teachers for their patient guidance.",
+      "example_zh": "我由衷感谢老师们的耐心指导。",
+      "topic": "人际与社会",
+      "audio": null
+    },
+    {
+      "id": "v_wide",
+      "word": "wide",
+      "phonetic": "/waɪd/",
+      "pos": "adj.",
+      "meaning": "宽的；广泛的",
+      "forms": [
+        { "type": "adv", "label": "副词", "value": "widely", "tip": "保留 e 加 -ly（对比 truly）" },
+        { "type": "comparative", "label": "比较级", "value": "wider", "tip": "直接加 -r" },
+        { "type": "superlative", "label": "最高级", "value": "widest", "tip": "直接加 -st" }
+      ],
+      "collocations": [
+        { "en": "be widely used", "zh": "被广泛使用" },
+        { "en": "a wide range of", "zh": "各种各样的" }
+      ],
+      "example_en": "Mobile payment is widely used across China today.",
+      "example_zh": "如今移动支付在中国被广泛使用。",
+      "topic": "科技与发明",
+      "audio": null
+    },
+    {
+      "id": "v_possible",
+      "word": "possible",
+      "phonetic": "/ˈpɒsəbl/",
+      "pos": "adj.",
+      "meaning": "可能的",
+      "forms": [
+        { "type": "antonym", "label": "反义词", "value": "impossible", "tip": "加否定前缀 im-" },
+        { "type": "adv", "label": "副词", "value": "possibly", "tip": "去 e 改 y" },
+        { "type": "noun", "label": "名词", "value": "possibility", "tip": "去 le 加 -ility" }
+      ],
+      "collocations": [
+        { "en": "as soon as possible", "zh": "尽快" },
+        { "en": "Nothing is impossible.", "zh": "没有什么是不可能的。" }
+      ],
+      "example_en": "It seemed impossible at first, but we managed to finish on time.",
+      "example_zh": "起初看起来不可能，但我们设法按时完成了。",
+      "topic": "个人成长",
+      "audio": null
+    },
+    {
+      "id": "v_patient",
+      "word": "patient",
+      "phonetic": "/ˈpeɪʃnt/",
+      "pos": "adj./n.",
+      "meaning": "有耐心的；病人",
+      "forms": [
+        { "type": "adv", "label": "副词", "value": "patiently", "tip": "直接加 -ly" },
+        { "type": "noun", "label": "名词（耐心）", "value": "patience", "tip": "将 -t 变为 -ce" },
+        { "type": "antonym", "label": "反义词", "value": "impatient", "tip": "加前缀 im-" }
+      ],
+      "collocations": [
+        { "en": "be patient with", "zh": "对……有耐心" },
+        { "en": "require great patience", "zh": "需要极大的耐心" }
+      ],
+      "example_en": "Our English teacher always explains difficult grammar patiently.",
+      "example_zh": "我们的英语老师总是耐心地讲解疑难语法。",
+      "topic": "校园生活",
+      "audio": null
+    },
+    {
+      "id": "v_suggest",
+      "word": "suggest",
+      "phonetic": "/səˈdʒest/",
+      "pos": "v.",
+      "meaning": "建议；提议",
+      "forms": [
+        { "type": "noun", "label": "名词", "value": "suggestion", "tip": "可数名词！复数 suggestions（对比不可数 advice）" },
+        { "type": "past", "label": "过去式", "value": "suggested", "tip": "规则变化" }
+      ],
+      "collocations": [
+        { "en": "suggest doing sth.", "zh": "建议做某事（不可用 to do）" },
+        { "en": "give useful suggestions", "zh": "给出有用的建议" }
+      ],
+      "example_en": "He suggested reviewing the mistake notebook every weekend.",
+      "example_zh": "他建议每周末复习一遍错题本。",
+      "topic": "学习方法",
+      "audio": null
+    },
+    {
+      "id": "v_teach",
+      "word": "teach",
+      "phonetic": "/tiːtʃ/",
+      "pos": "v.",
+      "meaning": "教；教授",
+      "forms": [
+        { "type": "past", "label": "过去式", "value": "taught", "tip": "不规则变化：注意 augh 拼写" },
+        { "type": "pastParticiple", "label": "过去分词", "value": "taught", "tip": "同过去式" },
+        { "type": "noun", "label": "名词", "value": "teacher", "tip": "加 -er" }
+      ],
+      "collocations": [
+        { "en": "teach oneself", "zh": "自学" },
+        { "en": "teach sb. how to do", "zh": "教某人如何做" }
+      ],
+      "example_en": "My grandfather taught me how to write Chinese calligraphy.",
+      "example_zh": "爷爷教我如何写中国书法。",
+      "topic": "传统文化",
+      "audio": null
+    },
+    {
+      "id": "v_bring",
+      "word": "bring",
+      "phonetic": "/brɪŋ/",
+      "pos": "v.",
+      "meaning": "带来；引起",
+      "forms": [
+        { "type": "past", "label": "过去式", "value": "brought", "tip": "不规则变化：注意 ough（对比 buy → bought）" },
+        { "type": "pastParticiple", "label": "过去分词", "value": "brought", "tip": "同过去式" }
+      ],
+      "collocations": [
+        { "en": "bring out the best in", "zh": "激发……最好的一面" },
+        { "en": "bring back memories", "zh": "唤起回忆" }
+      ],
+      "example_en": "The old song brought back many sweet memories of primary school.",
+      "example_zh": "这首老歌唤起了许多小学时的美好回忆。",
+      "topic": "人际与社会",
+      "audio": null
+    },
+    {
+      "id": "v_plan",
+      "word": "plan",
+      "phonetic": "/plæn/",
+      "pos": "v./n.",
+      "meaning": "计划；打算",
+      "forms": [
+        { "type": "past", "label": "过去式", "value": "planned", "tip": "重读闭音节，双写 n 加 -ed！" },
+        { "type": "pastParticiple", "label": "过去分词", "value": "planned", "tip": "双写 n 加 -ed" },
+        { "type": "ing", "label": "现在分词", "value": "planning", "tip": "双写 n 加 -ing" }
+      ],
+      "collocations": [
+        { "en": "plan to do sth.", "zh": "计划做某事" },
+        { "en": "make a study plan", "zh": "制定学习计划" }
+      ],
+      "example_en": "We are planning a clean-up activity along the Oujiang River.",
+      "example_zh": "我们正在筹划一场瓯江沿岸的清洁活动。",
+      "topic": "环保与自然",
+      "audio": null
+    },
+    {
+      "id": "v_prefer",
+      "word": "prefer",
+      "phonetic": "/prɪˈfɜː(r)/",
+      "pos": "v.",
+      "meaning": "更喜欢；宁愿",
+      "forms": [
+        { "type": "past", "label": "过去式", "value": "preferred", "tip": "重读闭音节，双写 r 加 -ed！" },
+        { "type": "pastParticiple", "label": "过去分词", "value": "preferred", "tip": "双写 r 加 -ed" },
+        { "type": "ing", "label": "现在分词", "value": "preferring", "tip": "双写 r 加 -ing" }
+      ],
+      "collocations": [
+        { "en": "prefer A to B", "zh": "比起 B 更喜欢 A" },
+        { "en": "prefer to do rather than do", "zh": "宁愿做……而不愿做……" }
+      ],
+      "example_en": "I prefer reading paper books to looking at screens at night.",
+      "example_zh": "晚上比起看屏幕，我更喜欢读纸质书。",
+      "topic": "学习方法",
+      "audio": null
+    },
+    {
+      "id": "v_leaf",
+      "word": "leaf",
+      "phonetic": "/liːf/",
+      "pos": "n.",
+      "meaning": "叶子；树叶",
+      "forms": [
+        { "type": "plural", "label": "复数", "value": "leaves", "tip": "以 f 结尾，变 f 为 v 再加 -es（同类：knife/wolf/shelf）" }
+      ],
+      "collocations": [
+        { "en": "fallen leaves", "zh": "落叶" },
+        { "en": "tea leaves", "zh": "茶叶" }
+      ],
+      "example_en": "In autumn, the golden leaves cover the quiet mountain path.",
+      "example_zh": "秋天，金黄的树叶铺满了幽静的山路。",
+      "topic": "旅行与自然",
+      "audio": null
+    },
+    {
+      "id": "v_hero",
+      "word": "hero",
+      "phonetic": "/ˈhɪərəʊ/",
+      "pos": "n.",
+      "meaning": "英雄；男主角",
+      "forms": [
+        { "type": "plural", "label": "复数", "value": "heroes", "tip": "有生命以 o 结尾加 -es（口诀：黑人英雄爱吃西红柿土豆）" }
+      ],
+      "collocations": [
+        { "en": "national heroes", "zh": "民族英雄" },
+        { "en": "look up to heroes", "zh": "敬仰英雄" }
+      ],
+      "example_en": "Those firefighters are real heroes who protect our city.",
+      "example_zh": "那些消防员是守护我们城市的真正英雄。",
+      "topic": "人际与社会",
+      "audio": null
+    },
+    {
+      "id": "v_child",
+      "word": "child",
+      "phonetic": "/tʃaɪld/",
+      "pos": "n.",
+      "meaning": "儿童；孩子",
+      "forms": [
+        { "type": "plural", "label": "复数", "value": "children", "tip": "不规则复数：加 -ren" },
+        { "type": "noun", "label": "名词（童年）", "value": "childhood", "tip": "加后缀 -hood" }
+      ],
+      "collocations": [
+        { "en": "Children's Day", "zh": "儿童节（注意撇在 s 前）" },
+        { "en": "happy childhood", "zh": "快乐的童年" }
+      ],
+      "example_en": "The library has a special reading corner for young children.",
+      "example_zh": "图书馆为年幼的孩子们设有一个专门的阅读角。",
+      "topic": "校园生活",
+      "audio": null
+    },
+    {
+      "id": "v_heavy",
+      "word": "heavy",
+      "phonetic": "/ˈhevi/",
+      "pos": "adj.",
+      "meaning": "重的；大量的（雨雪等）",
+      "forms": [
+        { "type": "adv", "label": "副词", "value": "heavily", "tip": "变 y 为 i 加 -ly，常修饰 rain/snow" },
+        { "type": "comparative", "label": "比较级", "value": "heavier", "tip": "变 y 为 i 加 -er" },
+        { "type": "superlative", "label": "最高级", "value": "heaviest", "tip": "变 y 为 i 加 -est" }
+      ],
+      "collocations": [
+        { "en": "rain heavily", "zh": "下大雨" },
+        { "en": "heavy traffic", "zh": "交通拥堵" }
+      ],
+      "example_en": "It was raining heavily when I left school yesterday afternoon.",
+      "example_zh": "昨天下午我离开学校时正下着大雨。",
+      "topic": "旅行与自然",
+      "audio": null
+    },
+    {
+      "id": "v_encourage",
+      "word": "encourage",
+      "phonetic": "/ɪnˈkʌrɪdʒ/",
+      "pos": "v.",
+      "meaning": "鼓励；激励",
+      "forms": [
+        { "type": "noun", "label": "名词", "value": "encouragement", "tip": "直接加 -ment" },
+        { "type": "past", "label": "过去式/过去分词", "value": "encouraged", "tip": "加 -d" }
+      ],
+      "collocations": [
+        { "en": "encourage sb. to do sth.", "zh": "鼓励某人做某事" },
+        { "en": "words of encouragement", "zh": "鼓励的话语" }
+      ],
+      "example_en": "My parents always encourage me to express my ideas openly.",
+      "example_zh": "父母总是鼓励我坦率地表达自己的想法。",
+      "topic": "个人成长",
+      "audio": null
+    },
+    {
+      "id": "v_easy",
+      "word": "easy",
+      "phonetic": "/ˈiːzi/",
+      "pos": "adj.",
+      "meaning": "容易的；轻松的",
+      "forms": [
+        { "type": "adv", "label": "副词", "value": "easily", "tip": "变 y 为 i 加 -ly" },
+        { "type": "comparative", "label": "比较级", "value": "easier", "tip": "变 y 为 i 加 -er" },
+        { "type": "superlative", "label": "最高级", "value": "easiest", "tip": "变 y 为 i 加 -est" }
+      ],
+      "collocations": [
+        { "en": "take it easy", "zh": "别紧张；放松" },
+        { "en": "solve the problem easily", "zh": "轻松解决问题" }
+      ],
+      "example_en": "With regular practice, you can remember these word forms much more easily.",
+      "example_zh": "通过规律练习，你能更轻松地记住这些词形变化。",
+      "topic": "学习方法",
+      "audio": null
+    }
+  ]
+}

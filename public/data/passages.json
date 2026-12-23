@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "1.0",
+  "subject": "english",
+  "module": "passages",
+  "packId": "zj_zk_passages_demo",
+  "title": "浙江中考语篇精练示例（2篇）",
+  "updatedAt": "2026-12-22",
+  "passages": [
+    {
+      "id": "p_wenzhou_calico",
+      "title": "Blue Calico: A Living Art in Wenzhou",
+      "topic": "传统文化与非遗",
+      "difficulty": "中等",
+      "sourceTag": "浙江中考题型精编",
+      "paragraphs": [
+        "Last summer, I visited a small workshop in Wenzhou and {{1}} to learn about blue calico (蓝夹缬), a {{2}} folk art with a history of over 1,000 years.",
+        "At first, I thought it would be easy. {{3}}, carving patterns on wooden boards required great {{4}}. The master told me to hold the knife {{5}} so that every line would stay clear.",
+        "I made {{6}} small mistake during my first try, and my wooden board looked a bit messy. The master smiled and {{7}} me not to give up. He {{8}} me how to fix the line step by step.",
+        "After two hours {{9}} hard work, I finally dyed my own blue scarf. Looking at the finished work, I felt really {{10}} of our hometown's culture."
+      ],
+      "blanks": [
+        {
+          "index": 1,
+          "answer": "decided",
+          "acceptAnswers": ["decided"],
+          "modes": {
+            "cloze": { "options": ["decide", "decided", "deciding", "decision"] },
+            "vocab": { "zhHint": "决定", "firstLetter": "d" },
+            "grammar": { "prompt": "decide" }
+          },
+          "grammarTag": "一般过去时",
+          "explanation": "由句首时间状语 Last summer 和并列动词 visited 可知，本句描述过去发生的动作，decide 需用过去式 decided。",
+          "relatedVocabId": "v_decide"
+        },
+        {
+          "index": 2,
+          "answer": "traditional",
+          "acceptAnswers": ["traditional"],
+          "modes": {
+            "cloze": { "options": ["tradition", "traditional", "traditionally", "national"] },
+            "vocab": { "zhHint": "传统的", "firstLetter": "t" },
+            "grammar": { "prompt": "tradition" }
+          },
+          "grammarTag": "名词变形容词",
+          "explanation": "空后为名词短语 folk art，需用形容词修饰，将名词 tradition 变为 traditional。",
+          "relatedVocabId": "v_tradition"
+        },
+        {
+          "index": 3,
+          "answer": "However",
+          "acceptAnswers": ["However", "however"],
+          "modes": {
+            "cloze": { "options": ["However", "Therefore", "Besides", "Luckily"] },
+            "vocab": { "zhHint": "然而", "firstLetter": "H" },
+            "grammar": { "prompt": null }
+          },
+          "grammarTag": "副词与逻辑衔接",
+          "explanation": "前句认为“会很简单”，后句说“需要极大耐心”，构成转折关系且空后有逗号，填 However（注意句首大写）。",
+          "relatedVocabId": null
+        },
+        {
+          "index": 4,
+          "answer": "patience",
+          "acceptAnswers": ["patience"],
+          "modes": {
+            "cloze": { "options": ["patient", "patiently", "patience", "impatient"] },
+            "vocab": { "zhHint": "耐心", "firstLetter": "p" },
+            "grammar": { "prompt": "patient" }
+          },
+          "grammarTag": "形容词变名词",
+          "explanation": "形容词 great 后接名词作动词 required 的宾语，将形容词 patient 变为不可数名词 patience。",
+          "relatedVocabId": "v_patient"
+        },
+        {
+          "index": 5,
+          "answer": "carefully",
+          "acceptAnswers": ["carefully"],
+          "modes": {
+            "cloze": { "options": ["care", "careful", "carefully", "careless"] },
+            "vocab": { "zhHint": "仔细地；小心地", "firstLetter": "c" },
+            "grammar": { "prompt": "careful" }
+          },
+          "grammarTag": "形容词变副词",
+          "explanation": "修饰动词短语 hold the knife 需用副词，careful 变为 carefully（注意双写 l）。",
+          "relatedVocabId": "v_careful"
+        },
+        {
+          "index": 6,
+          "answer": "a",
+          "acceptAnswers": ["a"],
+          "modes": {
+            "cloze": { "options": ["a", "an", "the", "/"] },
+            "vocab": { "zhHint": "一个", "firstLetter": "a" },
+            "grammar": { "prompt": null }
+          },
+          "grammarTag": "冠词",
+          "explanation": "make a mistake 为高频固定搭配，且 small 以辅音音素开头，故用不定冠词 a。",
+          "relatedVocabId": null
+        },
+        {
+          "index": 7,
+          "answer": "encouraged",
+          "acceptAnswers": ["encouraged"],
+          "modes": {
+            "cloze": { "options": ["encourage", "encouraged", "encouraging", "encouragement"] },
+            "vocab": { "zhHint": "鼓励", "firstLetter": "e" },
+            "grammar": { "prompt": "encourage" }
+          },
+          "grammarTag": "一般过去时",
+          "explanation": "与前文 smiled 由 and 并列作谓语，同用一般过去时 encouraged（搭配 encourage sb. not to do sth.）。",
+          "relatedVocabId": "v_encourage"
+        },
+        {
+          "index": 8,
+          "answer": "taught",
+          "acceptAnswers": ["taught"],
+          "modes": {
+            "cloze": { "options": ["teach", "teaches", "taught", "teaching"] },
+            "vocab": { "zhHint": "教", "firstLetter": "t" },
+            "grammar": { "prompt": "teach" }
+          },
+          "grammarTag": "不规则动词过去式",
+          "explanation": "叙述去年夏天的经历用一般过去时，teach 的不规则过去式为 taught。",
+          "relatedVocabId": "v_teach"
+        },
+        {
+          "index": 9,
+          "answer": "of",
+          "acceptAnswers": ["of"],
+          "modes": {
+            "cloze": { "options": ["of", "in", "for", "with"] },
+            "vocab": { "zhHint": "……的", "firstLetter": "o" },
+            "grammar": { "prompt": null }
+          },
+          "grammarTag": "介词搭配",
+          "explanation": "two hours of hard work 意为“两小时的辛勤劳动”，介词 of 表示所属或量度关系。",
+          "relatedVocabId": null
+        },
+        {
+          "index": 10,
+          "answer": "proud",
+          "acceptAnswers": ["proud"],
+          "modes": {
+            "cloze": { "options": ["pride", "proud", "proudly", "prouder"] },
+            "vocab": { "zhHint": "自豪的", "firstLetter": "p" },
+            "grammar": { "prompt": "pride" }
+          },
+          "grammarTag": "名词变形容词",
+          "explanation": "系动词 felt 后接形容词作表语，be/feel proud of 意为“为……感到自豪”，将名词 pride 转为形容词 proud。",
+          "relatedVocabId": "v_proud"
+        }
+      ],
+      "translation": "去年夏天，我参观了温州的一家小作坊，决定学习蓝夹缬——一项拥有一千多年历史的传统民间艺术。起初，我以为这会很简单。然而，在木板上雕刻图案需要极大的耐心。师傅让我小心握刀，好让每一条线条都保持清晰。第一次尝试时我犯了一个小错误，木板看起来有点凌乱。师傅笑着鼓励我不要放弃，一步步教我如何修补线条。经过两小时的辛勤努力，我终于染出了自己的蓝色围巾。看着成品，我由衷为家乡的文化感到自豪。",
+      "audio": null
+    },
+    {
+      "id": "p_green_smart_campus",
+      "title": "Smart Ways to Build a Greener School",
+      "topic": "科技与环保生活",
+      "difficulty": "中等偏上",
+      "sourceTag": "浙江中考题型精编",
+      "paragraphs": [
+        "With the rapid {{1}} of technology, many schools in Zhejiang are using smart tools to reduce waste and air {{2}}.",
+        "In our school, students {{3}} to sort rubbish into four bins every day. Smart sensors can {{4}} weigh the paper and plastic we collect, making recycling much {{5}} than before.",
+        "Last month, our science club {{6}} a special project to reuse rainwater for the school garden. Although it rained {{7}} for three days, our collection system worked {{8}} and saved hundreds of liters of water.",
+        "Our teacher says every student can make a {{9}} to the planet. When we realize the {{10}} of green habits, our campus becomes a healthier place for everyone."
+      ],
+      "blanks": [
+        {
+          "index": 1,
+          "answer": "development",
+          "acceptAnswers": ["development"],
+          "modes": {
+            "cloze": { "options": ["develop", "developed", "developing", "development"] },
+            "vocab": { "zhHint": "发展", "firstLetter": "d" },
+            "grammar": { "prompt": "develop" }
+          },
+          "grammarTag": "动词变名词",
+          "explanation": "固定短语 with the development of 意为“随着……的发展”，形容词 rapid 后需填名词 development。",
+          "relatedVocabId": "v_develop"
+        },
+        {
+          "index": 2,
+          "answer": "pollution",
+          "acceptAnswers": ["pollution"],
+          "modes": {
+            "cloze": { "options": ["pollute", "polluted", "pollution", "polluting"] },
+            "vocab": { "zhHint": "污染", "firstLetter": "p" },
+            "grammar": { "prompt": "pollute" }
+          },
+          "grammarTag": "动词变名词",
+          "explanation": "与 waste 并列作动词 reduce 的宾语，air pollution（空气污染）中需用不可数名词 pollution。",
+          "relatedVocabId": "v_pollute"
+        },
+        {
+          "index": 3,
+          "answer": "choose",
+          "acceptAnswers": ["choose"],
+          "modes": {
+            "cloze": { "options": ["choose", "chose", "chosen", "choice"] },
+            "vocab": { "zhHint": "选择", "firstLetter": "c" },
+            "grammar": { "prompt": "choose" }
+          },
+          "grammarTag": "一般现在时",
+          "explanation": "由时间状语 every day 可知描述经常性行为，主语 students 为复数，用动词原形 choose。",
+          "relatedVocabId": "v_choose"
+        },
+        {
+          "index": 4,
+          "answer": "easily",
+          "acceptAnswers": ["easily"],
+          "modes": {
+            "cloze": { "options": ["easy", "easier", "easiest", "easily"] },
+            "vocab": { "zhHint": "容易地；轻松地", "firstLetter": "e" },
+            "grammar": { "prompt": "easy" }
+          },
+          "grammarTag": "形容词变副词",
+          "explanation": "修饰动词 weigh（称重）需用副词，easy 变 y 为 i 加 -ly 构成 easily。",
+          "relatedVocabId": "v_easy"
+        },
+        {
+          "index": 5,
+          "answer": "easier",
+          "acceptAnswers": ["easier"],
+          "modes": {
+            "cloze": { "options": ["easy", "easier", "easiest", "easily"] },
+            "vocab": { "zhHint": "更容易的", "firstLetter": "e" },
+            "grammar": { "prompt": "easy" }
+          },
+          "grammarTag": "形容词比较级",
+          "explanation": "句中有比较级标志词 much 和 than before，且 make sth. + adj.，故填 easy 的比较级 easier。",
+          "relatedVocabId": "v_easy"
+        },
+        {
+          "index": 6,
+          "answer": "planned",
+          "acceptAnswers": ["planned"],
+          "modes": {
+            "cloze": { "options": ["plan", "plans", "planned", "planning"] },
+            "vocab": { "zhHint": "计划；筹划", "firstLetter": "p" },
+            "grammar": { "prompt": "plan" }
+          },
+          "grammarTag": "一般过去时",
+          "explanation": "由时间状语 Last month 可知用一般过去时，plan 为重读闭音节词，需双写 n 再加 -ed，即 planned。",
+          "relatedVocabId": "v_plan"
+        },
+        {
+          "index": 7,
+          "answer": "heavily",
+          "acceptAnswers": ["heavily"],
+          "modes": {
+            "cloze": { "options": ["heavy", "heavier", "heaviest", "heavily"] },
+            "vocab": { "zhHint": "大量地；猛烈地", "firstLetter": "h" },
+            "grammar": { "prompt": "heavy" }
+          },
+          "grammarTag": "形容词变副词",
+          "explanation": "修饰动词 rained（下雨）表示“下大雨”，需用副词 heavily（rain heavily 为中考高频搭配）。",
+          "relatedVocabId": "v_heavy"
+        },
+        {
+          "index": 8,
+          "answer": "successfully",
+          "acceptAnswers": ["successfully"],
+          "modes": {
+            "cloze": { "options": ["succeed", "success", "successful", "successfully"] },
+            "vocab": { "zhHint": "成功地", "firstLetter": "s" },
+            "grammar": { "prompt": "succeed" }
+          },
+          "grammarTag": "动词变副词",
+          "explanation": "修饰动词 worked（运转），需将动词 succeed 转为副词 successfully（注意双写 l）。",
+          "relatedVocabId": "v_succeed"
+        },
+        {
+          "index": 9,
+          "answer": "difference",
+          "acceptAnswers": ["difference"],
+          "modes": {
+            "cloze": { "options": ["different", "differently", "difference", "differences"] },
+            "vocab": { "zhHint": "影响；差异", "firstLetter": "d" },
+            "grammar": { "prompt": "different" }
+          },
+          "grammarTag": "形容词变名词",
+          "explanation": "不定冠词 a 后接单数名词，make a difference to 意为“对……产生积极影响”，填 difference。",
+          "relatedVocabId": "v_different"
+        },
+        {
+          "index": 10,
+          "answer": "importance",
+          "acceptAnswers": ["importance"],
+          "modes": {
+            "cloze": { "options": ["important", "importance", "unimportant", "importantly"] },
+            "vocab": { "zhHint": "重要性", "firstLetter": "i" },
+            "grammar": { "prompt": "important" }
+          },
+          "grammarTag": "形容词变名词",
+          "explanation": "the ... of 结构中间需用名词，realize the importance of 意为“意识到……的重要性”，填 importance。",
+          "relatedVocabId": "v_important"
+        }
+      ],
+      "translation": "随着科技的快速发展，浙江许多学校正使用智能工具来减少浪费和空气污染。在我们学校，学生们每天都会选择将垃圾分入四个垃圾桶。智能传感器可以轻松称量我们收集的纸张和塑料，使回收比以前容易得多。上个月，我们的科学社团筹划了一个收集雨水浇灌校园花园的特别项目。尽管连续下了三天大雨，我们的收集系统仍成功运转，节约了数百升水。老师说每位同学都能为地球带来改变。当我们意识到绿色习惯的重要性时，校园就会成为每个人更健康的天地。",
+      "audio": null
+    }
+  ]
+}
